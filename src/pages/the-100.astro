@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Filters from '../components/Filters.astro';
+import Hundred from '../components/Hundred.astro';
+import AmazonLink from '../components/AmazonLink.astro';
+import { allBooks, searchText, the100, url } from '../lib/books';
+import { GENRES } from '../lib/taxonomy';
+const books = the100(await allBooks());
+const done = books.filter((b) => b.data.status === 'read').length;
+const genres = GENRES.filter((g) => books.some((b) => b.data.genre === g));
+const source = 'https://medium.com/world-literature/creating-the-ultimate-list-100-books-to-read-before-you-die-45f1b722b2e5';
+const schema = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: '100 books to read before you die', numberOfItems: books.length,
+  itemListElement: books.map((b) => ({ '@type': 'ListItem', position: b.data.list100, name: `${b.data.title} by ${b.data.author}`, url: new URL(url(b), Astro.site).href })),
+};
+---
+<Base title="100 books to read before you die" description={`A master list of 100 great novels, drawn from eight other lists, with Eamonn's progress: ${done} read so far.`} schema={schema}>
+  <div class="wrap page">
+    <h1>100 books to read before you die</h1>
+    <p class="lede">I've read {done}. I may never read them all, but I'd like to be better read among them.</p>
+    <Hundred books={books} />
+    <section class="method">
+      <h2>Where the list comes from</h2>
+      <p>Joel Patrick compared eight "books to read before you die" lists, found 520 different titles and counted how often each one came up. <cite>The Great Gatsby</cite> and <cite>Catch-22</cite> were the only two on all eight. My list grew out of his. Read <a href={source}>the original post on Medium</a>.</p>
+    </section>
+    <Filters genres={genres} status />
+    <ol class="ledger">
+      {books.map((b) => (
+        <li data-item data-search={searchText(b)} data-genre-name={b.data.genre} data-status={b.data.status === 'read' ? 'read' : 'unread'}>
+          <span class="num">{b.data.list100}</span>
+          <div>
+            <h3><a href={url(b)}>{b.data.title}</a></h3>
+            <p class="byline">{b.data.author}{b.data.year && `, ${b.data.year}`}{b.data.status === 'read' && <span class="fav">Read</span>}{b.data.status === 'paused' && <span class="fav plain">Started</span>}{b.data.status === 'want' && <span class="fav plain">On my list</span>}</p>
+            <p class="blurb">{b.data.blurb}</p>
+          </div>
+          <AmazonLink book={b} />
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>

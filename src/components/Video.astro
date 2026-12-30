@@ -1,0 +1,30 @@
+---
+import { youtubeId } from '../lib/books';
+interface Props { title: string; url: string; }
+const { title, url } = Astro.props;
+const id = youtubeId(url);
+---
+{id ? (
+  <figure class="video">
+    <a href={url} data-youtube={id} data-title={title}>
+      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
+      <span class="play">Play video</span>
+    </a>
+    <figcaption>{title}</figcaption>
+  </figure>
+) : <p><a href={url}>Watch: {title}</a></p>}
+<script>
+  // The YouTube player loads only after a click.
+  document.querySelectorAll<HTMLAnchorElement>('[data-youtube]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.youtube}?autoplay=1`;
+      f.title = a.dataset.title ?? 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      a.replaceWith(f);
+      f.focus();
+    }),
+  );
+</script>

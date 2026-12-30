@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Entry from '../components/Entry.astro';
+import { allBooks, readingLog } from '../lib/books';
+import { MOODS } from '../lib/taxonomy';
+const log = readingLog(await allBooks());
+const books = [...new Map(log.map((e) => [e.book.id, e.book])).values()]
+  .filter((b) => b.data.moods.length)
+  .sort((a, b) => Number(b.data.favorite) - Number(a.data.favorite));
+const moods = MOODS.filter((m) => books.some((b) => b.data.moods.includes(m.id)));
+---
+<Base title="Pick a book for me" description="Tell me what you're in the mood for and get a book Eamonn has read and would hand you.">
+  <div class="wrap page">
+    <h1>What are you in the mood for?</h1>
+    <p class="lede">These are all books I've read. My favorites come first.</p>
+    <form class="moods" data-moods-form hidden>
+      <fieldset>
+        <legend class="sr">Mood</legend>
+        {moods.map((m) => <label><input type="radio" name="mood" value={m.id} /><span>{m.label}</span></label>)}
+      </fieldset>
+      <button type="button" class="button" data-surprise>Choose for me</button>
+    </form>
+    <p class="count" data-pick-count role="status"></p>
+    <ul class="entries two" data-picks>{books.map((b) => <Entry book={b} />)}</ul>
+  </div>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-moods-form]')!;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-picks] [data-item]')];
+  const count = document.querySelector<HTMLElement>('[data-pick-count]')!;
+  const mood = () => String(new FormData(form).get('mood') ?? '');
+  const matches = () => items.filter((el) => !mood() || el.dataset.moods!.split(' ').includes(mood()));
+  const show = (list: HTMLElement[]) => items.forEach((el) => (el.hidden = !list.includes(el)));
+
+  const update = () => {
+    const list = matches();
+    show(list);
+    count.textContent = `${list.length} ${list.length === 1 ? 'book' : 'books'}`;
+  };
+
+  const wanted = new URLSearchParams(location.search).get('mood');
+  const start = form.querySelector<HTMLInputElement>(`input[value="${CSS.escape(wanted ?? '')}"]`);
+  if (start) start.checked = true;
+  form.hidden = false;
+  form.addEventListener('change', () => {
+    history.replaceState(null, '', `?mood=${mood()}`);
+    update();
+  });
+  let last: HTMLElement | undefined;
+  form.querySelector('[data-surprise]')!.addEventListener('click', () => {
+    const pool = matches();
+    const fresh = pool.length > 1 ? pool.filter((el) => el !== last) : pool;
+    last = fresh[Math.floor(Math.random() * fresh.length)];
+    show([last]);
+    count.textContent = 'Try this one. Press the button again for another.';
+  });
+  update();
+</script>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Entry from '../components/Entry.astro';
+import Filters from '../components/Filters.astro';
+import { allBooks, readingLog } from '../lib/books';
+import { GENRES } from '../lib/taxonomy';
+const log = readingLog(await allBooks());
+const years = [...new Set(log.map((e) => e.year))];
+const genres = GENRES.filter((g) => log.some((e) => e.book.data.genre === g));
+---
+<Base title="Books I've read" description={`Notes on ${log.length} books Eamonn has finished, by year: classics, fantasy, sci-fi, thrillers, faith and more.`}>
+  <div class="wrap page">
+    <h1>Books I've read</h1>
+    <p class="lede">Newest first.</p>
+    <Filters genres={genres} favorites />
+    {years.map((year) => {
+      const entries = log.filter((e) => e.year === year);
+      return (
+        <section class="year" data-group>
+          <h2>{year || 'Earlier'} <small>{entries.length} {entries.length === 1 ? 'book' : 'books'}</small></h2>
+          <ul class="entries">{entries.map((e) => <Entry book={e.book} date={e.date} />)}</ul>
+        </section>
+      );
+    })}
+  </div>
+</Base>

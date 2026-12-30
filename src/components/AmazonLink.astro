@@ -1,0 +1,13 @@
+---
+import { amazonUrl, type Book } from '../lib/books';
+interface Props { book: Book; button?: boolean; }
+const { book, button } = Astro.props;
+const own = book.data.link;
+---
+<a
+  class:list={[button ? 'button' : 'buy']}
+  href={own ?? amazonUrl(book)}
+  target="_blank"
+  rel={own ? 'noopener' : 'sponsored nofollow noopener'}
+  aria-label={own ? `Get ${book.data.title}` : `Buy ${book.data.title} on Amazon`}
+>{own ? 'Get the book' : 'Buy on Amazon'}</a>

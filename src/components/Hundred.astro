@@ -1,0 +1,12 @@
+---
+import { url, type Book } from '../lib/books';
+interface Props { books: Book[]; }
+const { books } = Astro.props;
+---
+<ol class="hundred-grid" aria-label="The 100 books. Filled squares are books I've read.">
+  {books.map((b) => (
+    <li>
+      <a href={url(b)} class:list={{ done: b.data.status === 'read' }} title={b.data.title} aria-label={`${b.data.title}${b.data.status === 'read' ? ', read' : ''}`}>{b.data.list100}</a>
+    </li>
+  ))}
+</ol>

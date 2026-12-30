@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/literata/index.css';
+import '@fontsource-variable/instrument-sans/index.css';
+import '../styles/global.css';
+import site from '../data/site.json';
+interface Props { title: string; description: string; noindex?: boolean; schema?: object; type?: string; }
+const { title, description, noindex, schema, type = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname;
+const nav = [
+  ['/read/', 'Read'],
+  ['/want-to-read/', 'Want to read'],
+  ['/favorites/', 'Favorites'],
+  ['/the-100/', 'The 100'],
+  ['/pick-one/', 'Pick one'],
+];
+const fullTitle = path === '/' ? title : `${title} | Eamonn's Books`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Eamonn's Books" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:site_name" content="Eamonn's Books" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand" href="/">Eamonn's Books</a>
+      <nav aria-label="Main">
+        {nav.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p class="disclosure">As an Amazon Associate I earn from qualifying purchases. Book links on this site may pay me a commission, at no cost to you.</p>
+        <p class="footer-links"><a href="/about/">About</a><a href="/shelf/">My shelf</a><a href={site.youtube}>YouTube</a><a href={site.newsletter}>Newsletter</a><a href="/rss.xml">RSS</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

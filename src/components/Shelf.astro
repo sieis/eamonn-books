@@ -1,0 +1,26 @@
+---
+import { hash, url, type Book } from '../lib/books';
+interface Props { books: Book[]; }
+const { books } = Astro.props;
+---
+<ul class="shelf" aria-label="Books I've finished, newest first" tabindex="0">
+  {
+    books.map((b) => {
+      const h = hash(b.id);
+      return (
+        <li>
+          <a
+            href={url(b)}
+            class="spine"
+            data-genre={b.data.genre}
+            data-shade={h % 3}
+            data-band={(h >>> 3) % 3}
+            style={`--h:${Math.max(214 + ((h >>> 5) % 5) * 10, Math.min(b.data.title.length * 8.5 + 56, 400))}px;--w:${38 + ((h >>> 8) % 5) * 5}px`}
+          >
+            <span>{b.data.title}</span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
