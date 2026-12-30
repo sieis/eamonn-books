@@ -4,6 +4,7 @@ author: "Donald S. Whitney"
 year: 2015
 genre: "Faith"
 status: "read"
+owned: true
 finished:
   - "2025-03-10"
 moods:

@@ -6,7 +6,7 @@ const { title, author, genre, cover } = book.data;
 const h = hash(book.id);
 const longest = Math.max(...title.split(/[\s-]/).map((w) => w.length));
 const byLength = title.length <= 12 ? 17 : title.length <= 24 ? 13 : title.length <= 42 ? 10.5 : 9;
-const size = Math.min(byLength, 142 / longest);
+const size = Math.min(byLength, 126 / longest);
 ---
 {
   cover ? (

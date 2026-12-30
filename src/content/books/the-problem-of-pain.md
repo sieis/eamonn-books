@@ -4,6 +4,7 @@ author: "C.S. Lewis"
 year: 1940
 genre: "Faith"
 status: "read"
+owned: true
 finished:
   - "2023"
 order: 6

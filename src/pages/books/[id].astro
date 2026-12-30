@@ -20,6 +20,7 @@ const statusText = {
   read: data.finished.length ? `Finished ${data.finished.map(formatDate).join(', ')}` : 'Read',
   reading: 'Reading now',
   want: 'On my list',
+  shelf: 'On my shelf',
   someday: 'Not read yet',
 }[data.status];
 
@@ -64,6 +65,7 @@ const description = summary.length > 155 ? `${summary.slice(0, 152).replace(/\s+
       <p class="book-by">{data.author}{data.year && <span>{data.year}</span>}</p>
       <p class="status-line">
         <span class:list={['fav', { plain: data.status !== 'read' }]}>{statusText}</span>
+        {data.owned && data.status !== 'shelf' && <span class="fav plain">On my shelf</span>}
         {data.favorite && <span class="fav">Favorite</span>}
         {data.rating && <span class="fav">{data.rating} out of 5</span>}
       </p>

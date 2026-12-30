@@ -4,6 +4,7 @@ author: "F. Scott Fitzgerald"
 year: 1925
 genre: "Classic"
 status: "read"
+owned: true
 finished:
   - "2023"
 order: 24

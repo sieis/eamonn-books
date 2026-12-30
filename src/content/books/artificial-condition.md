@@ -6,6 +6,7 @@ seriesNumber: 2
 year: 2018
 genre: "Sci-fi"
 status: "read"
+owned: true
 finished:
   - "2023"
 order: 33

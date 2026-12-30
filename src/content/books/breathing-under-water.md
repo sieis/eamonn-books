@@ -4,6 +4,7 @@ author: "Richard Rohr"
 year: 2011
 genre: "Faith"
 status: "read"
+owned: true
 finished:
   - "2023"
 order: 31

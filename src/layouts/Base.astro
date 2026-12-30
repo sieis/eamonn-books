@@ -10,9 +10,9 @@ const path = Astro.url.pathname;
 const nav = [
   ['/read/', 'Read'],
   ['/want-to-read/', 'Want to read'],
+  ['/shelf/', 'Shelf'],
   ['/the-100/', 'The 100'],
   ['/pick-one/', 'Pick one'],
-  ['/about/', 'About'],
 ];
 const fullTitle = path === '/' ? title : `${title} | Eamonn's Books`;
 ---
@@ -50,7 +50,7 @@ const fullTitle = path === '/' ? title : `${title} | Eamonn's Books`;
     <footer class="site-footer">
       <div class="wrap">
         <p class="disclosure">As an Amazon Associate I earn from qualifying purchases. Book links on this site may pay me a commission, at no cost to you.</p>
-        <p class="footer-links"><a href={site.youtube}>YouTube</a><a href={site.newsletter}>Newsletter</a><a href="/rss.xml">RSS</a></p>
+        <p class="footer-links"><a href="/about/">About</a><a href={site.youtube}>YouTube</a><a href={site.newsletter}>Newsletter</a><a href="/rss.xml">RSS</a></p>
       </div>
     </footer>
   </body>

@@ -20,8 +20,13 @@ const books = defineCollection({
     seriesNumber: z.number().optional(),
     year: z.number().int().optional(),
     genre: z.enum(GENRES),
-    /** read, reading, want (on my list) or someday (only here because it is one of the 100) */
-    status: z.enum(['read', 'reading', 'want', 'someday']),
+    /**
+     * read, reading, want (on my list), shelf (I own it, not sorted into read or
+     * unread yet) or someday (only here because it is one of the 100)
+     */
+    status: z.enum(['read', 'reading', 'want', 'shelf', 'someday']),
+    /** I have a copy */
+    owned: z.boolean().default(false),
     /** Every time I finished it: 2026, 2026-02 or 2026-02-15 */
     finished: z
       .array(text.refine((d) => /^\d{4}(-\d{2}(-\d{2})?)?$/.test(d), 'Use 2026, 2026-02 or 2026-02-15'))

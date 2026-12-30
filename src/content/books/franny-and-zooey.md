@@ -4,6 +4,7 @@ author: "J.D. Salinger"
 year: 1961
 genre: "Fiction"
 status: "read"
+owned: true
 finished:
   - "2023"
 order: 8

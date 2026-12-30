@@ -3,10 +3,9 @@ import Base from '../layouts/Base.astro';
 import Entry from '../components/Entry.astro';
 import Filters from '../components/Filters.astro';
 import site from '../data/site.json';
-import { allBooks } from '../lib/books';
+import { allBooks, byTitle } from '../lib/books';
 import { GENRES } from '../lib/taxonomy';
-const sortKey = (t: string) => t.replace(/^(the|a|an) /i, '');
-const books = (await allBooks()).filter((b) => b.data.status === 'want').sort((a, b) => sortKey(a.data.title).localeCompare(sortKey(b.data.title)));
+const books = (await allBooks()).filter((b) => b.data.status === 'want').sort(byTitle);
 const genres = GENRES.filter((g) => books.some((b) => b.data.genre === g));
 ---
 <Base title="Books I want to read" description={`The ${books.length} books on Eamonn's list to read next.`}>

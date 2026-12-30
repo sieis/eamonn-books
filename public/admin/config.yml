@@ -25,6 +25,7 @@ collections:
       - { label: Read, field: status, pattern: "^read$" }
       - { label: Reading now, field: status, pattern: "^reading$" }
       - { label: Want to read, field: status, pattern: "^want$" }
+      - { label: On my shelf, field: owned, pattern: true }
       - { label: Favorites, field: favorite, pattern: true }
     view_groups:
       - { label: Status, field: status }
@@ -40,6 +41,7 @@ collections:
           - { label: Want to read, value: want }
           - { label: Reading now, value: reading }
           - { label: Read, value: read }
+          - { label: On my shelf (not sorted yet), value: shelf }
           - { label: Someday (only on the 100 list), value: someday }
       - name: genre
         label: Genre
@@ -51,6 +53,7 @@ collections:
         required: false
         hint: "2026, 2026-02 or 2026-02-15. For a reread, add a comma and the new date."
       - { name: body, label: What I thought, widget: markdown, required: false }
+      - { name: owned, label: I own a copy, widget: boolean, required: false, default: false }
       - { name: favorite, label: Favorite, widget: boolean, required: false, default: false }
       - { name: reread, label: This was a reread, widget: boolean, required: false, default: false }
       - { name: rating, label: Rating out of 5, widget: number, value_type: float, min: 0.5, max: 5, step: 0.5, required: false }

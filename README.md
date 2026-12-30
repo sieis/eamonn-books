@@ -32,9 +32,10 @@ Only `title`, `genre` and `status` are required.
 
 | Field | What it does |
 | --- | --- |
-| `status` | `read`, `reading`, `want`, or `someday` (only here because it's on the 100 list) |
+| `status` | `read`, `reading`, `want`, `shelf` (I own it and haven't sorted it yet), or `someday` (only here because it's on the 100 list) |
 | `genre` | Classic, Fiction, Fantasy, Sci-fi, Thriller, Faith, Nonfiction, Young readers |
-| `finished` | `2026`, `2026-02` or `2026-02-15`. Add a line for each reread |
+| `finished` | `2026`, `2026-02` or `2026-02-15`. Add a line for each reread. A read book with no date goes under Earlier |
+| `owned` | `true` puts it on the Shelf page |
 | `moods` | Puts the book on the Pick one page: `page-turner`, `big-world`, `moving`, `short`, `dark`, `faith`, `practical`, `family` |
 | `list100` | Its number on the 100 list |
 | `blurb` | One line on what it's about |

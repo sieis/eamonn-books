@@ -12,7 +12,10 @@ export const worthIndexing = (b: Book) => hasNote(b) || b.data.videos.length > 0
 export function readingLog(books: Book[]) {
   return books
     .filter((b) => b.data.status === 'read')
-    .flatMap((book) => book.data.finished.map((date) => ({ book, date, year: date.slice(0, 4) })))
+    .flatMap((book) =>
+      // A read book with no date sorts last, under "Earlier".
+      (book.data.finished.length ? book.data.finished : ['']).map((date) => ({ book, date, year: date.slice(0, 4) })),
+    )
     .sort(
       (a, b) =>
         b.year.localeCompare(a.year) ||
@@ -20,6 +23,12 @@ export function readingLog(books: Book[]) {
         (b.book.data.order ?? 0) - (a.book.data.order ?? 0),
     );
 }
+
+/** Sort titles without a leading The, A or An. */
+export const byTitle = (a: Book, b: Book) => {
+  const key = (x: Book) => x.data.title.replace(/^(the|a|an) /i, '');
+  return key(a).localeCompare(key(b), 'en', { numeric: true });
+};
 
 export const the100 = (books: Book[]) =>
   books.filter((b) => b.data.list100).sort((a, b) => a.data.list100! - b.data.list100!);

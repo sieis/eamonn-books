@@ -2,6 +2,7 @@
 title: "The Bible"
 genre: "Faith"
 status: "read"
+owned: true
 finished:
   - "2023"
 order: 37

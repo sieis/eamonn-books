@@ -4,6 +4,7 @@ author: "J.R.R. Tolkien"
 year: 1937
 genre: "Fantasy"
 status: "read"
+owned: true
 finished:
   - "2023"
 order: 30

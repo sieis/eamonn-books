@@ -4,6 +4,7 @@ author: "J.D. Salinger"
 year: 1951
 genre: "Classic"
 status: "read"
+owned: true
 finished:
   - "2023"
 order: 28

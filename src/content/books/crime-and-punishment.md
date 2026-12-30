@@ -4,6 +4,7 @@ author: "Fyodor Dostoevsky"
 year: 1866
 genre: "Classic"
 status: "someday"
+owned: true
 list100: 24
 blurb: "A broke student talks himself into murder and then has to live with his own mind."
 ---

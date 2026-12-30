@@ -17,7 +17,7 @@ const genres = GENRES.filter((g) => log.some((e) => e.book.data.genre === g));
       const entries = log.filter((e) => e.year === year);
       return (
         <section class="year" data-group>
-          <h2>{year} <small>{entries.length} {entries.length === 1 ? 'book' : 'books'}</small></h2>
+          <h2>{year || 'Earlier'} <small>{entries.length} {entries.length === 1 ? 'book' : 'books'}</small></h2>
           <ul class="entries">{entries.map((e) => <Entry book={e.book} date={e.date} />)}</ul>
         </section>
       );

@@ -4,6 +4,7 @@ author: "Amor Towles"
 year: 2024
 genre: "Fiction"
 status: "read"
+owned: true
 finished:
   - "2025-03-30"
 favorite: true
