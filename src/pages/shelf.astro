@@ -11,9 +11,9 @@ const groups = GENRES.map((g) => ({ genre: g, list: books.filter((b) => b.data.g
   <div class="wrap page">
     <h1>On my shelf</h1>
     <p class="lede">The physical books I keep at home.</p>
-    <Filters genres={groups.map((g) => g.genre)} />
+    <Filters genres={groups.map((g) => g.genre)} total={books.length} />
     {groups.map(({ genre, list }) => (
-      <section class="year" data-group>
+      <section class="year" id={genre.toLowerCase().replace(/\W/g, '-')} data-group>
         <h2>{genre} <small>{list.length} {list.length === 1 ? 'book' : 'books'}</small></h2>
         <ul class="covers">
           {list.map((b) => (

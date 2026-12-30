@@ -3,6 +3,19 @@ backend:
   repo: sieis/eamonn-books
   branch: main
 
+app_title: Eamonn's Books
+logo:
+  src: /favicon.svg
+theme:
+  colors:
+    accent: { light: "#0f5e66", dark: "#7fd0cf" }
+    neutral: "#51605f"
+    background: { light: "#e6edeb", dark: "#14181a" }
+  fonts:
+    body: Instrument Sans Variable
+    heading: Literata Variable
+  border_radius: 6
+
 media_folder: public/uploads
 public_folder: /uploads
 
@@ -13,90 +26,119 @@ collections:
   - name: books
     label: Books
     label_singular: Book
+    icon: menu_book
+    description: Every book on the site. Saving one republishes the site in a minute or two.
     folder: src/content/books
     create: true
     extension: md
     format: yaml-frontmatter
     identifier_field: title
     slug: "{{title}}"
-    summary: "{{title}} ({{status}})"
-    sortable_fields: [title, author, year]
+    summary: "{{title}}"
+    preview_path: "books/{{slug}}/"
+    aliases_field: false
+    thumbnail: false
+    search_fields: [title, author, series]
+    bulk_edit:
+      fields: [title, status, genre, owned, favorite, rating, asin]
+    sortable_fields:
+      fields: [title, author, year, commit_date]
+      default: { field: title, direction: ascending }
     view_filters:
       - { label: Read, field: status, pattern: "^read$" }
       - { label: Reading now, field: status, pattern: "^reading$" }
       - { label: Want to read, field: status, pattern: "^want$" }
       - { label: On my shelf, field: owned, pattern: true }
       - { label: Favorites, field: favorite, pattern: true }
+      - { label: On the 100 list, field: list100, empty: false }
+      - { label: No ASIN yet, field: asin, empty: true }
     view_groups:
       - { label: Status, field: status }
       - { label: Genre, field: genre }
-    fields:
-      - { name: title, label: Title, widget: string }
-      - { name: author, label: Author, widget: string, required: false }
-      - name: status
-        label: Status
-        widget: select
-        default: want
-        options:
-          - { label: Want to read, value: want }
-          - { label: Reading now, value: reading }
-          - { label: Read, value: read }
-          - { label: "Started, not finished", value: paused }
-          - { label: On my shelf (not read yet), value: shelf }
-          - { label: Someday (only on the 100 list), value: someday }
-      - name: genre
-        label: Genre
-        widget: select
-        options: [Classic, Fiction, Fantasy, Sci-fi, Thriller, Faith, Nonfiction, Young readers]
-      - name: finished
-        label: Finished
-        widget: list
-        required: false
-        hint: "2026, 2026-02 or 2026-02-15. For a reread, add a comma and the new date."
-      - { name: body, label: What I thought, widget: markdown, required: false }
-      - { name: owned, label: I own a copy, widget: boolean, required: false, default: false }
-      - { name: favorite, label: Favorite, widget: boolean, required: false, default: false }
-      - { name: allTime, label: Place among all-time favorites, widget: number, value_type: int, min: 1, required: false }
-      - { name: reread, label: This was a reread, widget: boolean, required: false, default: false }
-      - { name: rating, label: Rating out of 5, widget: number, value_type: float, min: 0.5, max: 5, step: 0.5, required: false }
-      - name: moods
-        label: Recommend it for
-        widget: select
-        multiple: true
-        required: false
-        hint: Leave empty to keep it off the Pick one page.
-        options:
-          - { label: Keep me up late, value: page-turner }
-          - { label: Drop me in a big world, value: big-world }
-          - { label: Make me feel something, value: moving }
-          - { label: Something short, value: short }
-          - { label: Something dark, value: dark }
-          - { label: Feed my faith, value: faith }
-          - { label: Teach me something useful, value: practical }
-          - { label: Read it with a kid, value: family }
-      - name: videos
-        label: Videos
-        widget: list
-        required: false
+      - { label: Author, field: author }
+    field_groups:
+      - name: book
+        label: The book
         fields:
           - { name: title, label: Title, widget: string }
-          - { name: url, label: YouTube link, widget: string }
-      - { name: amazon, label: Amazon affiliate link, widget: string, required: false }
-      - { name: asin, label: ASIN, widget: string, required: false, hint: "Used with your Amazon tag when there is no affiliate link above." }
-      - { name: link, label: Other link, widget: string, required: false, hint: "Replaces the Amazon link, for a free edition." }
-      - { name: blurb, label: What it's about, widget: text, required: false }
-      - { name: year, label: Year published, widget: number, value_type: int, required: false }
-      - { name: series, label: Series, widget: string, required: false }
-      - { name: seriesNumber, label: Number in series, widget: number, value_type: float, required: false }
-      - { name: cover, label: Cover image, widget: image, required: false, hint: "Optional. Without one, the site draws a cover." }
-      - { name: list100, label: Number on the 100 list, widget: number, value_type: int, min: 1, max: 100, required: false }
-      - { name: order, label: Order within the year, widget: number, value_type: int, required: false, hint: "Only for books with a year and no date. Higher is later." }
+          - { name: author, label: Author, widget: string, required: false, hint: "Two authors: put & between the names." }
+          - name: status
+            label: Where are you with it?
+            widget: select
+            default: want
+            options:
+              - { label: Want to read, value: want }
+              - { label: Reading now, value: reading }
+              - { label: Read, value: read }
+              - { label: "Started, not finished", value: paused }
+              - { label: On my shelf (not read yet), value: shelf }
+              - { label: Someday (only on the 100 list), value: someday }
+          - name: genre
+            label: Genre
+            widget: select
+            options: [Classic, Fiction, Fantasy, Sci-fi, Thriller, Faith, Nonfiction, Young readers]
+          - name: finished
+            label: Date finished
+            widget: list
+            required: false
+            hint: "2026, 2026-02 or 2026-02-15. For a reread, add another date."
+          - { name: owned, label: I own a copy, widget: boolean, required: false, default: false }
+      - name: take
+        label: What I thought
+        fields:
+          - { name: body, label: My note, widget: markdown, required: false }
+          - { name: rating, label: Rating out of 5, widget: number, value_type: float, min: 0.5, max: 5, step: 0.5, required: false }
+          - { name: favorite, label: Favorite, widget: boolean, required: false, default: false }
+          - { name: allTime, label: Place among all-time favorites, widget: number, value_type: int, min: 1, required: false, hint: "1 is the top spot. Leave empty for everything else." }
+          - { name: reread, label: This was a reread, widget: boolean, required: false, default: false }
+          - name: moods
+            label: Recommend it for
+            widget: select
+            multiple: true
+            required: false
+            hint: Leave empty to keep it off the Pick one page.
+            options:
+              - { label: Keep me up late, value: page-turner }
+              - { label: Drop me in a big world, value: big-world }
+              - { label: Make me feel something, value: moving }
+              - { label: Something short, value: short }
+              - { label: Something dark, value: dark }
+              - { label: Feed my faith, value: faith }
+              - { label: Teach me something useful, value: practical }
+              - { label: Read it with a kid, value: family }
+      - name: links
+        label: Links and videos
+        fields:
+          - { name: asin, label: ASIN, widget: string, required: false, hint: "Enough on its own to make the Amazon link, with your tag." }
+          - { name: amazon, label: Amazon affiliate link, widget: string, required: false, hint: "Only if you want a specific link in place of the ASIN." }
+          - { name: link, label: Other link, widget: string, required: false, hint: "Replaces the Amazon link, for a free edition." }
+          - name: videos
+            label: Videos
+            label_singular: Video
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: url, label: YouTube link, widget: string }
+      - name: details
+        label: Details
+        fields:
+          - { name: blurb, label: What it's about, widget: text, required: false, hint: "One line." }
+          - { name: year, label: Year published, widget: number, value_type: int, required: false }
+          - { name: series, label: Series, widget: string, required: false }
+          - { name: seriesNumber, label: Number in series, widget: number, value_type: float, required: false }
+          - { name: cover, label: Cover image, widget: image, required: false, hint: "Optional. Without one, the site draws a cover." }
+          - { name: list100, label: Number on the 100 list, widget: number, value_type: int, min: 1, max: 100, required: false }
+          - { name: order, label: Order within the year, widget: number, value_type: int, required: false, hint: "Only for books with a year and no date. Higher is later." }
 
   - name: settings
     label: Site settings
+    icon: tune
     files:
       - name: site
         label: Site settings
+        icon: link
         file: src/data/site.json
         fields:
           - { name: amazonTag, label: Amazon tag, widget: string, required: false, hint: "Looks like yourname-20" }
@@ -112,6 +154,7 @@ collections:
               - { name: asin, label: ASIN, widget: string, required: false }
       - name: authors
         label: Notes on authors
+        icon: person_edit
         file: src/data/authors.json
         fields:
           - name: authors

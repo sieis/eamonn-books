@@ -1,6 +1,5 @@
 ---
-import '@fontsource-variable/literata/index.css';
-import '@fontsource-variable/instrument-sans/index.css';
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 import site from '../data/site.json';
 interface Props { title: string; description: string; noindex?: boolean; schema?: object; type?: string; }
@@ -22,6 +21,12 @@ const fullTitle = path === '/' ? title : `${title} | Eamonn's Books`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7f8f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14181a" media="(prefers-color-scheme: dark)" />
+    <Font cssVariable="--font-serif" preload />
+    <Font cssVariable="--font-serif-ext" />
+    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-sans-ext" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -41,7 +46,7 @@ const fullTitle = path === '/' ? title : `${title} | Eamonn's Books`;
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header wrap">
-      <a class="brand" href="/">Eamonn's Books</a>
+      <a class="brand" href="/">Eamonn’s Books</a>
       <nav aria-label="Main">
         {nav.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
       </nav>

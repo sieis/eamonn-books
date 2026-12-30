@@ -1,0 +1,19 @@
+/* The book list in /admin/. The editor itself is themed in public/admin/config.yml. */
+@import './covers.css';
+
+:root { --serif: 'Literata Variable', serif; --sans: 'Instrument Sans Variable', sans-serif; }
+.eb-row { display: flex; align-items: center; gap: 0.9rem; width: 100%; min-width: 0; padding-block: 0.35rem; }
+.eb-thumb { flex: none; width: 2.5rem; }
+.eb-text { flex: 1; display: grid; min-width: 0; }
+.eb-text > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.eb-text strong { font: 600 1rem/1.4 var(--serif); }
+.eb-text span { font-size: 0.875rem; opacity: 0.8; }
+.eb-status { flex: none; font-size: 0.875rem; }
+.eb-status::before { content: ''; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.5rem; border-radius: 50%; border: 2px solid currentcolor; vertical-align: -0.02em; }
+.eb-status[data-status='read']::before { background: currentcolor; }
+.eb-status[data-status='reading']::before { background: linear-gradient(90deg, currentcolor 50%, #0000 0); }
+.eb-star { color: light-dark(#9a5b00, #f0b94a); }
+@media (max-width: 40rem) {
+  .eb-row { flex-wrap: wrap; row-gap: 0; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); }
+  .eb-thumb { grid-row: 1 / 3; }
+}

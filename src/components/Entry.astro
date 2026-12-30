@@ -2,15 +2,19 @@
 import { render } from 'astro:content';
 import Cover from './Cover.astro';
 import AmazonLink from './AmazonLink.astro';
+import Stars from './Stars.astro';
 import { formatDate, hasNote, searchText, seriesLabel, url, type Book } from '../lib/books';
-interface Props { book: Book; date?: string; }
-const { book, date } = Astro.props;
+interface Props { book: Book; date?: string; heading?: 'h2' | 'h3'; rank?: number; }
+const { book, date, heading: Heading = 'h3', rank } = Astro.props;
 const { data } = book;
 const { Content } = await render(book);
 const facts = [data.genre, seriesLabel(book), date && date.length > 4 && `Finished ${formatDate(date)}`, data.reread && 'Reread'].filter(Boolean);
+// Roughly how many lines the text takes in a narrow column, for the size held while the row is off screen.
+const lines = Math.ceil((hasNote(book) ? book.body!.trim() : data.blurb ?? '').length / 30);
 ---
 <li
   class="entry"
+  style={`--lines:${lines}`}
   data-item
   data-search={searchText(book)}
   data-genre-name={data.genre}
@@ -19,11 +23,11 @@ const facts = [data.genre, seriesLabel(book), date && date.length > 4 && `Finish
 >
   <a class="entry-cover" href={url(book)} tabindex="-1" aria-hidden="true"><Cover book={book} /></a>
   <div class="entry-body">
-    <h3><a href={url(book)}>{data.title}</a></h3>
+    <Heading class="entry-title"><a href={url(book)}>{data.title}</a></Heading>
     <p class="byline">
-      {data.author}{data.favorite && <span class="fav">Favorite</span>}{data.videos.length > 0 && <span class="fav">Video</span>}
+      {rank && <span class="rank">No. {rank}</span>}{data.author}{data.favorite && !rank && <span class="fav">Favorite</span>}{data.videos.length > 0 && <span class="tag">Video</span>}
     </p>
     {hasNote(book) ? <div class="note"><Content /></div> : <p class="blurb">{data.blurb}</p>}
-    <p class="facts">{facts.map((f) => <span>{f}</span>)}<AmazonLink book={book} /></p>
+    <p class="facts">{data.rating && <Stars rating={data.rating} />}{facts.map((f) => <span>{f}</span>)}<AmazonLink book={book} /></p>
   </div>
 </li>

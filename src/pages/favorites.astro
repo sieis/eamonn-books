@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Cover from '../components/Cover.astro';
+import CoverRow from '../components/CoverRow.astro';
 import Entry from '../components/Entry.astro';
 import { allBooks, allTimeFavorites, byTitle, url } from '../lib/books';
 import notes from '../data/authors.json';
@@ -16,7 +16,7 @@ const authors = notes.authors.map((a) => ({
   <div class="wrap page">
     <h1>My all&#8209;time favorites</h1>
     <p class="lede">If you only take a few recommendations from me, take these.</p>
-    <ol class="entries two">{favorites.map((b) => <Entry book={b} />)}</ol>
+    <ol class="entries two">{favorites.map((b, i) => <Entry book={b} heading="h2" rank={i + 1} />)}</ol>
     <section class="block">
       <h2>Authors I have opinions about</h2>
       <dl class="authors">
@@ -35,7 +35,7 @@ const authors = notes.authors.map((a) => ({
       <section class="block">
         <h2>The ones that keep beating me</h2>
         <p>{notes.unfinished}</p>
-        <ul class="covers">{paused.map((b) => <li><a href={url(b)}><Cover book={b} /><strong>{b.data.title}</strong><span>{b.data.author}</span></a></li>)}</ul>
+        <CoverRow books={paused} />
       </section>
     )}
   </div>

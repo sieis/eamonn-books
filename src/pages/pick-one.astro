@@ -13,15 +13,16 @@ const moods = MOODS.filter((m) => books.some((b) => b.data.moods.includes(m.id))
   <div class="wrap page">
     <h1>What are you in the mood for?</h1>
     <p class="lede">These are all books I've read. My favorites come first.</p>
-    <form class="moods" data-moods-form hidden>
+    <form class="moods" data-moods-form>
       <fieldset>
         <legend class="sr">Mood</legend>
         {moods.map((m) => <label><input type="radio" name="mood" value={m.id} /><span>{m.label}</span></label>)}
       </fieldset>
       <button type="button" class="button" data-surprise>Choose for me</button>
     </form>
-    <p class="count" data-pick-count role="status"></p>
-    <ul class="entries two" data-picks>{books.map((b) => <Entry book={b} />)}</ul>
+    <noscript><style>.moods { display: none; }</style></noscript>
+    <p class="count" data-pick-count role="status">{books.length} books</p>
+    <ul class="entries two" data-picks>{books.map((b) => <Entry book={b} heading="h2" />)}</ul>
   </div>
 </Base>
 <script>
@@ -41,7 +42,6 @@ const moods = MOODS.filter((m) => books.some((b) => b.data.moods.includes(m.id))
   const wanted = new URLSearchParams(location.search).get('mood');
   const start = form.querySelector<HTMLInputElement>(`input[value="${CSS.escape(wanted ?? '')}"]`);
   if (start) start.checked = true;
-  form.hidden = false;
   form.addEventListener('change', () => {
     history.replaceState(null, '', `?mood=${mood()}`);
     update();

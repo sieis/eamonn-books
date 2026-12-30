@@ -23,14 +23,14 @@ const schema = {
       <h2>Where the list comes from</h2>
       <p>Joel Patrick compared eight "books to read before you die" lists, found 520 different titles and counted how often each one came up. <cite>The Great Gatsby</cite> and <cite>Catch-22</cite> were the only two on all eight. My list grew out of his. Read <a href={source}>the original post on Medium</a>.</p>
     </section>
-    <Filters genres={genres} status />
+    <Filters genres={genres} total={books.length} status />
     <ol class="ledger">
       {books.map((b) => (
         <li data-item data-search={searchText(b)} data-genre-name={b.data.genre} data-status={b.data.status === 'read' ? 'read' : 'unread'}>
           <span class="num">{b.data.list100}</span>
           <div>
             <h3><a href={url(b)}>{b.data.title}</a></h3>
-            <p class="byline">{b.data.author}{b.data.year && `, ${b.data.year}`}{b.data.status === 'read' && <span class="fav">Read</span>}{b.data.status === 'paused' && <span class="fav plain">Started</span>}{b.data.status === 'want' && <span class="fav plain">On my list</span>}</p>
+            <p class="byline">{b.data.author}{b.data.year && `, ${b.data.year}`}{b.data.status === 'read' && <span class="tag done">Read</span>}{b.data.status === 'paused' && <span class="tag">Started</span>}{b.data.status === 'want' && <span class="tag">On my list</span>}</p>
             <p class="blurb">{b.data.blurb}</p>
           </div>
           <AmazonLink book={b} />

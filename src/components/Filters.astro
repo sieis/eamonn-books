@@ -1,8 +1,8 @@
 ---
-interface Props { genres: string[]; favorites?: boolean; status?: boolean; }
-const { genres, favorites, status } = Astro.props;
+interface Props { genres: string[]; total: number; favorites?: boolean; status?: boolean; }
+const { genres, total, favorites, status } = Astro.props;
 ---
-<form class="filters" data-filters role="search" hidden>
+<form class="filters" data-filters role="search">
   <label class="field grow"><span>Search</span><input type="search" name="q" placeholder="Title, author or series" autocomplete="off" /></label>
   <label class="field"><span>Genre</span>
     <select name="genre"><option value="">All genres</option>{genres.map((g) => <option>{g}</option>)}</select>
@@ -13,7 +13,8 @@ const { genres, favorites, status } = Astro.props;
     </label>
   )}
   {favorites && <label class="check"><input type="checkbox" name="favorite" /> Favorites only</label>}
-  <p class="count" data-count role="status"></p>
+  <p class="count" data-count role="status">{total} books</p>
 </form>
+<noscript><style>.filters { display: none; }</style></noscript>
 <p class="empty" data-empty hidden>No books match. Try a shorter search or another genre.</p>
 <script src="../scripts/filters.ts"></script>

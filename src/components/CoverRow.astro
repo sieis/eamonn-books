@@ -1,0 +1,9 @@
+---
+import Cover from './Cover.astro';
+import { url, type Book } from '../lib/books';
+interface Props { books: Book[]; class?: string; }
+const { books, class: extra } = Astro.props;
+---
+<ul class:list={['covers', 'rail', extra]}>
+  {books.map((b) => <li><a href={url(b)}><Cover book={b} /><strong>{b.data.title}</strong><span>{b.data.author}</span></a></li>)}
+</ul>
