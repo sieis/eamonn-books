@@ -62,7 +62,7 @@ A printed book's ASIN is its ISBN-10. `npm run asins` looks one up on Open Libra
 npm run asins -- asins-review.csv
 ```
 
-Any CSV with `book` (title or file name) and `asin` columns works.
+`npm run asins -- check` compares every saved ASIN with its book. Any CSV with `book` (title or file name) and `asin` columns works.
 
 ## Notes on authors
 

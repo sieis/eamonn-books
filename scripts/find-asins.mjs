@@ -4,6 +4,7 @@
  * a recent English paperback on Open Library for every book without an ASIN.
  *
  *   npm run asins                 look up every book that has no ASIN
+ *   npm run asins -- check        compare every saved ASIN with its book
  *   npm run asins -- file.csv     save ASINs from a CSV with "book" and "asin" columns
  *
  * A lookup only writes asins-review.csv. Check its links, fix any wrong ASIN in
@@ -28,10 +29,13 @@ export function validAsin(s = '') {
 const SKIP = /abridged|large print|study|guide|notes|summary|workbook|audio|cassette|\bcd\b|kindle|ebook|electronic|library binding|graphic|box(ed)? set|screenplay/i;
 
 // Old classics have hundreds of self-published reprints, so a known publisher comes first.
-const KNOWN = /penguin|random house|vintage|knopf|doubleday|anchor|bantam|\bdell\b|ballantine|del rey|crown|convergent|waterbrook|multnomah|modern library|everyman|viking|putnam|berkley|\bace\b|\bdaw\b|\broc\b|signet|plume|dutton|riverhead|harper|morrow|avon|ecco|zondervan|thomas nelson|houghton|mariner|clarion|simon|scribner|atria|pocket|gallery|washington square|saga|free press|macmillan|\btor\b|st\.? martin|picador|farrar|henry holt|square fish|flatiron|hachette|little,? brown|grand central|orbit|back bay|faithwords|scholastic|arthur a\. levine|norton|liveright|grove|bloomsbury|oxford|cambridge|dover|barnes|disney|\blucas|crossway|baker|revell|bethany|tyndale|navpress|moody|ivp|intervarsity|eerdmans|banner of truth|p ?& ?r|new growth|b ?& ?h|david c\.? cook|university/i;
+const KNOWN = /penguin|random house|vintage|knopf|doubleday|anchor|bantam|\bdell\b|ballantine|del rey|crown|convergent|waterbrook|multnomah|modern library|everyman|viking|putnam|berkley|\bace\b|\bdaw\b|\broc\b|signet|plume|dutton|riverhead|harper|morrow|avon|ecco|zondervan|thomas nelson|houghton|mariner|clarion|simon (& schuster|pulse|spotlight)|scribner|atria|pocket|gallery|washington square|saga|free press|macmillan|\btor\b|st\.? martin|picador|farrar|henry holt|square fish|flatiron|hachette|little,? brown|grand central|orbit|back bay|faithwords|scholastic|arthur a\. levine|norton|liveright|grove|bloomsbury|oxford|cambridge|dover|barnes|disney|\blucas|crossway|baker|revell|bethany|tyndale|navpress|moody|ivp|intervarsity|eerdmans|banner of truth|p ?& ?r|new growth|b ?& ?h|david c\.? cook|university/i;
+
+// British printings are harder to buy in the US, so they come after American ones.
+const BRITISH = /^(000|0099|0330|0340|0552|0571|0747|0748|0749|0753|0857|140[78]|1444|1447|1471|1473|1509|152[69]|178[0-9]|1800|1035)/;
 
 /**
- * Best edition to link: right title, English, known publisher, paperback, newest.
+ * Best edition to link: right title, English, known publisher, American, paperback, newest.
  * `rivals` counts the other paperbacks from the last ten years, where the newest
  * may not be the one people buy.
  */
@@ -51,10 +55,11 @@ export function pickEdition(title, editions, thisYear = new Date().getFullYear()
       publisher: e.publishers?.[0] ?? '',
     }))
     .filter((e) => e.asin && e.year <= thisYear)
-    .sort((a, b) => b.known - a.known || b.paper - a.paper || b.year - a.year);
+    .map((e) => ({ ...e, british: BRITISH.test(e.asin) }))
+    .sort((a, b) => b.known - a.known || a.british - b.british || b.paper - a.paper || b.year - a.year);
   const [best] = fits;
   if (!best) return;
-  const recent = fits.filter((e) => e.known && e.paper && e.year >= thisYear - 10 && e.asin !== best.asin);
+  const recent = fits.filter((e) => e.known && !e.british && e.paper && e.year >= thisYear - 10 && e.asin !== best.asin);
   return { ...best, rivals: new Set(recent.map((e) => e.asin)).size };
 }
 
@@ -138,7 +143,7 @@ async function findAll() {
     const check = hit
       ? `https://www.amazon.com/dp/${hit.asin}`
       : `https://www.amazon.com/s?${new URLSearchParams({ k: `${b.title} ${b.author}`, i: 'stripbooks' })}`;
-    rows.push([!hit ? 'missing' : !hit.known || !hit.paper ? 'unsure' : hit.rivals ? 'several editions' : '', b.id, b.title, b.author, hit?.asin ?? '', hit ? `${hit.publisher} ${hit.year || ''}`.trim() : '', check].map(cell).join(','));
+    rows.push([!hit ? 'missing' : !hit.known || hit.british || !hit.paper ? 'unsure' : hit.rivals ? 'several editions' : '', b.id, b.title, b.author, hit?.asin ?? '', hit ? `${hit.publisher} ${hit.year || ''}`.trim() : '', check].map(cell).join(','));
     // Rows that need a look go first.
     const sorted = [...rows].sort((x, y) => x.startsWith('""') - y.startsWith('""'));
     writeFileSync('asins-review.csv', ['look,book,title,author,asin,edition,check', ...sorted].join('\n') + '\n');
@@ -147,6 +152,33 @@ async function findAll() {
   console.log(`\nFound ${found} of ${todo.length}. Check asins-review.csv, then run: npm run asins -- asins-review.csv`);
 }
 
+async function check(path) {
+  const books = readdirSync(DIR).filter((f) => f.endsWith('.md')).map(readBook);
+  const list = path
+    ? parseCsv(readFileSync(path, 'utf8')).map((r) => ({ ...books.find((b) => b.id === r.book), asin: r.asin }))
+    : books.filter((b) => b.asin);
+  const counts = {};
+  for (const b of list) {
+    let verdict = 'not listed';
+    let found = '';
+    if (b.asin.startsWith('B')) verdict = 'not a print book';
+    else {
+      try {
+        const e = await getJson(`https://openlibrary.org/isbn/${b.asin}.json`);
+        verdict = [e.title, e.full_title, `${e.title} ${e.subtitle ?? ''}`].some((t) => t && (sameTitle(b.title, t) || bare(t).includes(bare(b.title)))) ? 'ok' : 'DIFFERENT';
+        found = [e.title, e.publishers?.[0], e.publish_date, e.physical_format, e.number_of_pages && `${e.number_of_pages} pages`].filter(Boolean).join(', ');
+      } catch (e) {
+        if (!e.message.includes('404')) verdict = e.message;
+      }
+      await sleep(500);
+    }
+    counts[verdict] = (counts[verdict] ?? 0) + 1;
+    console.log([verdict, b.id, b.asin, found].join('|'));
+  }
+  console.log(counts);
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  await (process.argv[2] ? save(process.argv[2]) : findAll());
+  const [command, file] = process.argv.slice(2);
+  await (command === 'check' ? check(file) : command ? save(command) : findAll());
 }
