@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
+import { productUrl } from '../lib/books';
 ---
 <Base title="About" description="Who keeps this reading list, how the notes get written and how the Amazon links work.">
   <div class="wrap page prose">
@@ -12,7 +13,7 @@ import site from '../data/site.json';
     <p>As an Amazon Associate I earn from qualifying purchases. If you buy through a book link here I may get a small commission, and you pay the same price. It helps support my YouTube channel.</p>
     <h2>Books I've written</h2>
     <ul>
-      {site.myBooks.map((b) => <li>{b.link ? <a href={b.link}><cite>{b.title}</cite></a> : <cite>{b.title}</cite>}{b.note && `, ${b.note}`}</li>)}
+      {site.myBooks.map((b) => <li>{b.asin ? <a href={productUrl(b.asin)} target="_blank" rel="sponsored nofollow noopener"><cite>{b.title}</cite></a> : <cite>{b.title}</cite>}{b.note && `, ${b.note}`}</li>)}
     </ul>
     <h2>Elsewhere</h2>
     <p>I make videos on <a href={site.youtube}>YouTube</a> and write a <a href={site.newsletter}>newsletter</a>.</p>

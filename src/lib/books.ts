@@ -68,6 +68,8 @@ export function amazonUrl({ data }: Book) {
   return u.href;
 }
 
+export const productUrl = (asin: string) => `https://www.amazon.com/dp/${asin}?tag=${site.amazonTag}`;
+
 export function seriesLabel({ data }: Book) {
   if (!data.series) return '';
   return data.seriesNumber ? `${data.series}, book ${data.seriesNumber}` : data.series;

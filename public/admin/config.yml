@@ -109,7 +109,7 @@ collections:
             fields:
               - { name: title, label: Title, widget: string }
               - { name: note, label: Note, widget: string, required: false }
-              - { name: link, label: Link, widget: string, required: false }
+              - { name: asin, label: ASIN, widget: string, required: false }
       - name: authors
         label: Notes on authors
         file: src/data/authors.json
