@@ -12,7 +12,6 @@ moods:
   - "faith"
   - "practical"
 blurb: "How men tie their worth to work and money, and a sturdier place to put it."
-amazon: "https://amzn.to/3tk3kxI"
 ---
 
 The business-themed book our CLC group has been reading. Centers on the misguided visions of success in the American workplace. And offers some healthier focal points for men, especially in our season (30s primarily)

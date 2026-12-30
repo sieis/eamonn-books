@@ -11,7 +11,6 @@ order: 8
 moods:
   - "short"
 blurb: "The two youngest Glass siblings talk through a spiritual breakdown in their family's New York apartment."
-amazon: "https://amzn.to/3toMWvJ"
 ---
 
 Like the short book version of the Royal Tenenbaums. Good conversational drama.

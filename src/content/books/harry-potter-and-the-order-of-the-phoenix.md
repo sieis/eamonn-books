@@ -5,7 +5,7 @@ series: "Harry Potter"
 seriesNumber: 5
 year: 2003
 genre: "Fantasy"
-status: "shelf"
+status: "read"
 owned: true
 blurb: "The ministry denies Voldemort is back, so Harry's friends train in secret."
 ---

@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import Entry from '../components/Entry.astro';
+import { allBooks, allTimeFavorites, byTitle, url } from '../lib/books';
+import notes from '../data/authors.json';
+const books = await allBooks();
+const favorites = allTimeFavorites(books);
+const paused = books.filter((b) => b.data.status === 'paused').sort(byTitle);
+const authors = notes.authors.map((a) => ({
+  ...a,
+  read: books.filter((b) => b.data.status === 'read' && b.data.author?.split(' & ').includes(a.name)).sort((x, y) => (x.data.year ?? 0) - (y.data.year ?? 0)),
+}));
+---
+<Base title="My all-time favorite books" description={`Eamonn's all-time favorites, from ${favorites[0].data.title} on down, plus what I think of the authors I keep reading.`}>
+  <div class="wrap page">
+    <h1>My all&#8209;time favorites</h1>
+    <p class="lede">If you only take a few recommendations from me, take these.</p>
+    <ol class="entries two">{favorites.map((b) => <Entry book={b} />)}</ol>
+    <section class="block">
+      <h2>Authors I have opinions about</h2>
+      <dl class="authors">
+        {authors.map((a) => (
+          <div>
+            <dt>{a.name}</dt>
+            <dd>
+              <p>{a.note}</p>
+              {a.read.length > 0 && <p class="read-by">I've read {a.read.map((b, i) => <>{i > 0 && ', '}<a href={url(b)}>{b.data.title}</a></>)}.</p>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    {paused.length > 0 && (
+      <section class="block">
+        <h2>The ones that keep beating me</h2>
+        <p>{notes.unfinished}</p>
+        <ul class="covers">{paused.map((b) => <li><a href={url(b)}><Cover book={b} /><strong>{b.data.title}</strong><span>{b.data.author}</span></a></li>)}</ul>
+      </section>
+    )}
+  </div>
+</Base>

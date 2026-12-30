@@ -1,6 +1,21 @@
 {
-  "amazonTag": "",
+  "amazonTag": "eamonn-books-20",
   "youtube": "https://www.youtube.com/@eamonncottrell",
   "newsletter": "https://got-sheet.beehiiv.com/",
-  "authorsToExplore": ["Robin Hobb", "Joe Abercrombie"]
+  "authorsToExplore": [
+    "Robin Hobb",
+    "Joe Abercrombie"
+  ],
+  "myBooks": [
+    {
+      "title": "Progress & Perfection",
+      "note": "",
+      "link": ""
+    },
+    {
+      "title": "Jon Swansong and the Pirata Isle",
+      "note": "written with my best friend, Brian Stallings, around 2012",
+      "link": ""
+    }
+  ]
 }

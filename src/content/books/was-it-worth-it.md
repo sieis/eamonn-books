@@ -2,6 +2,6 @@
 title: "Was It Worth It?"
 author: "Teresa LaDage"
 genre: "Nonfiction"
-status: "shelf"
+status: "read"
 owned: true
 ---

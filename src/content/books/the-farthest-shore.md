@@ -5,7 +5,7 @@ series: "Earthsea"
 seriesNumber: 3
 year: 1972
 genre: "Fantasy"
-status: "shelf"
+status: "read"
 owned: true
 blurb: "Magic is draining from the world, and Ged sails with a young prince to learn why."
 ---

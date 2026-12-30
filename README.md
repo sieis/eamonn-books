@@ -32,9 +32,10 @@ Only `title`, `genre` and `status` are required.
 
 | Field | What it does |
 | --- | --- |
-| `status` | `read`, `reading`, `want`, `shelf` (I own it and haven't sorted it yet), or `someday` (only here because it's on the 100 list) |
+| `status` | `read`, `reading`, `want`, `paused` (started, not finished), `shelf` (I own it and haven't read it), or `someday` (only here because it's on the 100 list) |
 | `genre` | Classic, Fiction, Fantasy, Sci-fi, Thriller, Faith, Nonfiction, Young readers |
 | `finished` | `2026`, `2026-02` or `2026-02-15`. Add a line for each reread. A read book with no date goes under Earlier |
+| `allTime` | Its place among my all-time favorites, `1` first. Shows on the Favorites page |
 | `owned` | `true` puts it on the Shelf page |
 | `moods` | Puts the book on the Pick one page: `page-turner`, `big-world`, `moving`, `short`, `dark`, `faith`, `practical`, `family` |
 | `list100` | Its number on the 100 list |
@@ -52,6 +53,20 @@ Each book uses the first of these it has:
 3. Neither: an Amazon search for the title, with the same tag
 
 Set `amazonTag` once in `src/data/site.json` (or Site settings in `/admin/`) and it applies everywhere.
+
+### Fill in ASINs in bulk
+
+A printed book's ASIN is its ISBN-10. `npm run asins` looks one up on Open Library for every book without an ASIN and writes `asins-review.csv`. Click through the links, fix any wrong ASIN, then save them all with:
+
+```sh
+npm run asins -- asins-review.csv
+```
+
+Any CSV with `book` (title or file name) and `asin` columns works.
+
+## Notes on authors
+
+What I think of an author lives in `src/data/authors.json` (or Notes on authors in `/admin/`). It shows on the Favorites page and on that author's books.
 
 ## Search engines
 

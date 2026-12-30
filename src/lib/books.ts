@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import authors from '../data/authors.json';
 import site from '../data/site.json';
 
 export type Book = CollectionEntry<'books'>;
@@ -29,6 +30,12 @@ export const byTitle = (a: Book, b: Book) => {
   const key = (x: Book) => x.data.title.replace(/^(the|a|an) /i, '');
   return key(a).localeCompare(key(b), 'en', { numeric: true });
 };
+
+export const allTimeFavorites = (books: Book[]) =>
+  books.filter((b) => b.data.allTime).sort((a, b) => a.data.allTime! - b.data.allTime!);
+
+/** What I think of an author in general, from src/data/authors.json. */
+export const authorNote = (author = '') => authors.authors.find((a) => author.split(' & ').includes(a.name))?.note;
 
 export const the100 = (books: Book[]) =>
   books.filter((b) => b.data.list100).sort((a, b) => a.data.list100! - b.data.list100!);

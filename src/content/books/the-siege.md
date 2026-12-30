@@ -13,7 +13,6 @@ moods:
   - "family"
   - "short"
 blurb: "The Pure Ones attack the Great Tree, and Soren faces his brother."
-amazon: "https://amzn.to/3TpbcZu"
 ---
 
 Book 4 in Ga'Hoole series that my son and I are going through. It continues to be a pretty swiftly moving and easy to swallow adventure about a good band of owls fighting an evil band of owls.

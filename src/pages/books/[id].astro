@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
 import AmazonLink from '../../components/AmazonLink.astro';
 import Video from '../../components/Video.astro';
-import { allBooks, formatDate, hasNote, seriesLabel, url, worthIndexing, type Book } from '../../lib/books';
+import { allBooks, authorNote, formatDate, hasNote, seriesLabel, url, worthIndexing, type Book } from '../../lib/books';
 
 export async function getStaticPaths() {
   const books = await allBooks();
@@ -15,12 +15,14 @@ const { book, books } = Astro.props;
 const { data } = book;
 const { Content } = await render(book);
 const note = (book.body ?? '').trim();
+const onAuthor = authorNote(data.author);
 const by = data.author ? ` by ${data.author}` : '';
 const statusText = {
   read: data.finished.length ? `Finished ${data.finished.map(formatDate).join(', ')}` : 'Read',
   reading: 'Reading now',
   want: 'On my list',
-  shelf: 'On my shelf',
+  paused: 'Started, not finished',
+  shelf: 'On my shelf, not read yet',
   someday: 'Not read yet',
 }[data.status];
 
@@ -66,10 +68,11 @@ const description = summary.length > 155 ? `${summary.slice(0, 152).replace(/\s+
       <p class="status-line">
         <span class:list={['fav', { plain: data.status !== 'read' }]}>{statusText}</span>
         {data.owned && data.status !== 'shelf' && <span class="fav plain">On my shelf</span>}
-        {data.favorite && <span class="fav">Favorite</span>}
+        {data.allTime ? <a class="fav" href="/favorites/">All-time favorite</a> : data.favorite && <span class="fav">Favorite</span>}
         {data.rating && <span class="fav">{data.rating} out of 5</span>}
       </p>
       {hasNote(book) && <section class="my-note"><h2>What I thought</h2><div class="note"><Content /></div></section>}
+      {onAuthor && <section><h2>On {data.author}</h2><p>{onAuthor}</p></section>}
       {data.videos.map((v) => <Video {...v} />)}
       {data.blurb && <section><h2>What it's about</h2><p>{data.blurb}</p></section>}
       <p class="actions"><AmazonLink book={book} button /></p>

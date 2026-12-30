@@ -30,7 +30,7 @@ const schema = {
           <span class="num">{b.data.list100}</span>
           <div>
             <h3><a href={url(b)}>{b.data.title}</a></h3>
-            <p class="byline">{b.data.author}{b.data.year && `, ${b.data.year}`}{b.data.status === 'read' && <span class="fav">Read</span>}{b.data.status === 'want' && <span class="fav plain">On my list</span>}</p>
+            <p class="byline">{b.data.author}{b.data.year && `, ${b.data.year}`}{b.data.status === 'read' && <span class="fav">Read</span>}{b.data.status === 'paused' && <span class="fav plain">Started</span>}{b.data.status === 'want' && <span class="fav plain">On my list</span>}</p>
             <p class="blurb">{b.data.blurb}</p>
           </div>
           <AmazonLink book={b} />

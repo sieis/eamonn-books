@@ -5,7 +5,7 @@ series: "Harry Potter"
 seriesNumber: 2
 year: 1998
 genre: "Fantasy"
-status: "shelf"
+status: "read"
 owned: true
 blurb: "Something is turning students to stone at Hogwarts."
 ---

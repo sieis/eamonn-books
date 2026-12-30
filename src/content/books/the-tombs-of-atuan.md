@@ -5,7 +5,7 @@ series: "Earthsea"
 seriesNumber: 2
 year: 1970
 genre: "Fantasy"
-status: "shelf"
+status: "read"
 owned: true
 blurb: "A girl raised to serve nameless powers finds a thief in her labyrinth."
 ---

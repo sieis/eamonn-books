@@ -5,7 +5,7 @@ series: "Harry Potter"
 seriesNumber: 7
 year: 2007
 genre: "Fantasy"
-status: "shelf"
+status: "read"
 owned: true
 blurb: "Harry, Ron and Hermione leave school to destroy what keeps Voldemort alive."
 ---

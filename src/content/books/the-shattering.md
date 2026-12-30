@@ -13,7 +13,6 @@ moods:
   - "family"
   - "short"
 blurb: "Soren's sister Eglantine starts having strange dreams, and the Pure Ones are behind them."
-amazon: "https://amzn.to/3RJyY18"
 ---
 
 Book 5 in Ga'Hoole series.

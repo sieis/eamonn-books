@@ -2,7 +2,7 @@
 title: "Still Here"
 author: "Steven Curtis Chapman & Mary Beth Chapman"
 genre: "Faith"
-status: "shelf"
+status: "read"
 owned: true
 blurb: "The Chapmans look back on decades of marriage, loss and faith."
 ---

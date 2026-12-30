@@ -5,7 +5,7 @@ series: "Harry Potter"
 seriesNumber: 1
 year: 1997
 genre: "Fantasy"
-status: "shelf"
+status: "read"
 owned: true
 blurb: "An orphan learns on his eleventh birthday that he is a wizard."
 ---

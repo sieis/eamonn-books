@@ -2,7 +2,7 @@
 title: "The Bible Promise Book"
 author: "Barbour Publishing"
 genre: "Faith"
-status: "shelf"
+status: "read"
 owned: true
 blurb: "Bible verses gathered by topic."
 ---

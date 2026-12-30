@@ -4,12 +4,13 @@ import Shelf from '../components/Shelf.astro';
 import Cover from '../components/Cover.astro';
 import Entry from '../components/Entry.astro';
 import Hundred from '../components/Hundred.astro';
-import { allBooks, readingLog, the100, url, hasNote, hash } from '../lib/books';
+import { allBooks, allTimeFavorites, readingLog, the100, url, hasNote, hash } from '../lib/books';
 const books = await allBooks();
 const log = readingLog(books);
 const finished = [...new Map(log.map((e) => [e.book.id, e.book])).values()];
 const now = books.filter((b) => b.data.status === 'reading');
-const favorites = finished.filter((b) => b.data.favorite && hasNote(b)).slice(0, 6);
+const favorites = finished.filter((b) => b.data.favorite && !b.data.allTime && hasNote(b)).slice(0, 6);
+const allTime = allTimeFavorites(books);
 const latest = finished.slice(0, 6);
 const hundred = the100(books);
 const done = hundred.filter((b) => b.data.status === 'read').length;
@@ -20,7 +21,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: "Ea
   <section class="hero">
     <div class="wrap">
       <h1>Books I've read, and what I thought of them</h1>
-      <p class="lede">I'm Eamonn. This shelf holds {finished.length} books I've finished, with a short note on most of them. I also keep a list of what's next and a tally against 100 great novels.</p>
+      <p class="lede">I'm Eamonn. This shelf holds {finished.length} books I've finished, with notes on the ones I have something to say about. I also keep a list of what's next and a tally against 100 great novels.</p>
       <p class="actions"><a class="button" href="/pick-one/">Pick one for me</a><a class="button quiet" href="/read/">See every note</a></p>
     </div>
     <Shelf books={finished} />
@@ -32,6 +33,11 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: "Ea
       <ul class="covers">{now.map((b) => <li><a href={url(b)}><Cover book={b} /><strong>{b.data.title}</strong><span>{b.data.author}</span></a></li>)}</ul>
     </section>
   )}
+
+  <section class="wrap block">
+    <div class="block-head"><h2>My all-time favorites</h2><a href="/favorites/">More on these</a></div>
+    <ul class:list={["covers", { seven: allTime.length === 7 }]}>{allTime.map((b) => <li><a href={url(b)}><Cover book={b} /><strong>{b.data.title}</strong><span>{b.data.author}</span></a></li>)}</ul>
+  </section>
 
   <section class="wrap block">
     <div class="block-head"><h2>Finished most recently</h2><a href="/read/">All {finished.length} books</a></div>

@@ -41,7 +41,8 @@ collections:
           - { label: Want to read, value: want }
           - { label: Reading now, value: reading }
           - { label: Read, value: read }
-          - { label: On my shelf (not sorted yet), value: shelf }
+          - { label: "Started, not finished", value: paused }
+          - { label: On my shelf (not read yet), value: shelf }
           - { label: Someday (only on the 100 list), value: someday }
       - name: genre
         label: Genre
@@ -55,6 +56,7 @@ collections:
       - { name: body, label: What I thought, widget: markdown, required: false }
       - { name: owned, label: I own a copy, widget: boolean, required: false, default: false }
       - { name: favorite, label: Favorite, widget: boolean, required: false, default: false }
+      - { name: allTime, label: Place among all-time favorites, widget: number, value_type: int, min: 1, required: false }
       - { name: reread, label: This was a reread, widget: boolean, required: false, default: false }
       - { name: rating, label: Rating out of 5, widget: number, value_type: float, min: 0.5, max: 5, step: 0.5, required: false }
       - name: moods
@@ -101,3 +103,21 @@ collections:
           - { name: youtube, label: YouTube, widget: string }
           - { name: newsletter, label: Newsletter, widget: string }
           - { name: authorsToExplore, label: Authors to explore, widget: list, required: false }
+          - name: myBooks
+            label: Books I've written
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: note, label: Note, widget: string, required: false }
+              - { name: link, label: Link, widget: string, required: false }
+      - name: authors
+        label: Notes on authors
+        file: src/data/authors.json
+        fields:
+          - name: authors
+            label: Authors
+            widget: list
+            fields:
+              - { name: name, label: Author, widget: string, hint: "Spelled the way it is on the books." }
+              - { name: note, label: What I think, widget: text }
+          - { name: unfinished, label: On the books I started and didn't finish, widget: text }

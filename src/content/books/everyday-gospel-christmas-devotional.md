@@ -2,7 +2,7 @@
 title: "Everyday Gospel Christmas Devotional"
 author: "Paul David Tripp"
 genre: "Faith"
-status: "shelf"
+status: "read"
 owned: true
 blurb: "Daily readings for the Christmas season."
 ---

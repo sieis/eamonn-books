@@ -18,7 +18,7 @@ const groups = GENRES.map((g) => ({ genre: g, list: books.filter((b) => b.data.g
         <ul class="covers">
           {list.map((b) => (
             <li data-item data-search={searchText(b)} data-genre-name={genre}>
-              <a href={url(b)}><Cover book={b} /><strong>{b.data.title}</strong><span>{b.data.author}{b.data.status === 'read' && ' (read)'}</span></a>
+              <a href={url(b)}><Cover book={b} /><strong>{b.data.title}</strong><span>{b.data.author}{b.data.status !== 'read' && ' (not read yet)'}</span></a>
             </li>
           ))}
         </ul>

@@ -21,10 +21,10 @@ const books = defineCollection({
     year: z.number().int().optional(),
     genre: z.enum(GENRES),
     /**
-     * read, reading, want (on my list), shelf (I own it, not sorted into read or
-     * unread yet) or someday (only here because it is one of the 100)
+     * read, reading, want (on my list), paused (started, not finished), shelf (I own
+     * it and haven't read it) or someday (only here because it is one of the 100)
      */
-    status: z.enum(['read', 'reading', 'want', 'shelf', 'someday']),
+    status: z.enum(['read', 'reading', 'want', 'paused', 'shelf', 'someday']),
     /** I have a copy */
     owned: z.boolean().default(false),
     /** Every time I finished it: 2026, 2026-02 or 2026-02-15 */
@@ -35,6 +35,8 @@ const books = defineCollection({
     order: z.number().optional(),
     reread: z.boolean().default(false),
     favorite: z.boolean().default(false),
+    /** Place among my all-time favorites, 1 first */
+    allTime: z.number().int().min(1).optional(),
     rating: z.number().min(0.5).max(5).optional(),
     /** Leave empty to keep a book off the Pick one page */
     moods: z.array(z.enum(moodIds)).default([]),
