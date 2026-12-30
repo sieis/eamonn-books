@@ -56,7 +56,7 @@ Set `amazonTag` once in `src/data/site.json` (or Site settings in `/admin/`) and
 
 ### Fill in ASINs in bulk
 
-A printed book's ASIN is its ISBN-10. `npm run asins` looks one up on Open Library for every book without an ASIN and writes `asins-review.csv`. Click through the links, fix any wrong ASIN, then save them all with:
+A printed book's ASIN is its ISBN-10. `npm run asins` looks one up on Open Library for every book without an ASIN and writes `asins-review.csv`. It picks the newest paperback from a known publisher. Books with something in the `look` column (several recent editions, unsure or missing) come first. Click through those links, fix any wrong ASIN, then save them all with:
 
 ```sh
 npm run asins -- asins-review.csv

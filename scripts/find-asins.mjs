@@ -27,9 +27,16 @@ export function validAsin(s = '') {
 
 const SKIP = /abridged|large print|study|guide|notes|summary|workbook|audio|cassette|\bcd\b|kindle|ebook|electronic|library binding|graphic|box(ed)? set|screenplay/i;
 
-/** Best edition to link: right title, English, paperback, most recent. */
-export function pickEdition(title, editions) {
-  return editions
+// Old classics have hundreds of self-published reprints, so a known publisher comes first.
+const KNOWN = /penguin|random house|vintage|knopf|doubleday|anchor|bantam|\bdell\b|ballantine|del rey|crown|convergent|waterbrook|multnomah|modern library|everyman|viking|putnam|berkley|\bace\b|\bdaw\b|\broc\b|signet|plume|dutton|riverhead|harper|morrow|avon|ecco|zondervan|thomas nelson|houghton|mariner|clarion|simon|scribner|atria|pocket|gallery|washington square|saga|free press|macmillan|\btor\b|st\.? martin|picador|farrar|henry holt|square fish|flatiron|hachette|little,? brown|grand central|orbit|back bay|faithwords|scholastic|arthur a\. levine|norton|liveright|grove|bloomsbury|oxford|cambridge|dover|barnes|disney|\blucas|crossway|baker|revell|bethany|tyndale|navpress|moody|ivp|intervarsity|eerdmans|banner of truth|p ?& ?r|new growth|b ?& ?h|david c\.? cook|university/i;
+
+/**
+ * Best edition to link: right title, English, known publisher, paperback, newest.
+ * `rivals` counts the other paperbacks from the last ten years, where the newest
+ * may not be the one people buy.
+ */
+export function pickEdition(title, editions, thisYear = new Date().getFullYear()) {
+  const fits = editions
     .filter((e) => {
       const extra = [e.subtitle, e.physical_format, e.edition_name].filter(Boolean).join(' ');
       const languages = (e.languages ?? []).map((l) => l.key);
@@ -38,12 +45,17 @@ export function pickEdition(title, editions) {
     .map((e) => ({
       // ISBNs starting 0 or 1 are from English-language publishers.
       asin: (e.isbn_10 ?? []).find((i) => /^[01]/.test(i) && validAsin(i)),
+      known: KNOWN.test((e.publishers ?? []).join(' ')),
       paper: /paper/i.test(e.physical_format ?? ''),
       year: Number(String(e.publish_date ?? '').match(/\d{4}/)?.[0] ?? 0),
       publisher: e.publishers?.[0] ?? '',
     }))
-    .filter((e) => e.asin)
-    .sort((a, b) => b.paper - a.paper || b.year - a.year)[0];
+    .filter((e) => e.asin && e.year <= thisYear)
+    .sort((a, b) => b.known - a.known || b.paper - a.paper || b.year - a.year);
+  const [best] = fits;
+  if (!best) return;
+  const recent = fits.filter((e) => e.known && e.paper && e.year >= thisYear - 10 && e.asin !== best.asin);
+  return { ...best, rivals: new Set(recent.map((e) => e.asin)).size };
 }
 
 async function getJson(url) {
@@ -111,7 +123,7 @@ function save(path) {
 async function findAll() {
   const todo = readdirSync(DIR).filter((f) => f.endsWith('.md')).map(readBook).filter((b) => !b.asin && !b.link && b.author);
   const cell = (s) => `"${String(s).replace(/"/g, '""')}"`;
-  const rows = ['book,title,author,asin,edition,check'];
+  const rows = [];
   let found = 0;
   for (const [i, b] of todo.entries()) {
     let hit;
@@ -126,8 +138,10 @@ async function findAll() {
     const check = hit
       ? `https://www.amazon.com/dp/${hit.asin}`
       : `https://www.amazon.com/s?${new URLSearchParams({ k: `${b.title} ${b.author}`, i: 'stripbooks' })}`;
-    rows.push([b.id, b.title, b.author, hit?.asin ?? '', hit ? `${hit.publisher} ${hit.year || ''}`.trim() : '', check].map(cell).join(','));
-    writeFileSync('asins-review.csv', rows.join('\n') + '\n');
+    rows.push([!hit ? 'missing' : !hit.known || !hit.paper ? 'unsure' : hit.rivals ? 'several editions' : '', b.id, b.title, b.author, hit?.asin ?? '', hit ? `${hit.publisher} ${hit.year || ''}`.trim() : '', check].map(cell).join(','));
+    // Rows that need a look go first.
+    const sorted = [...rows].sort((x, y) => x.startsWith('""') - y.startsWith('""'));
+    writeFileSync('asins-review.csv', ['look,book,title,author,asin,edition,check', ...sorted].join('\n') + '\n');
     await sleep(500);
   }
   console.log(`\nFound ${found} of ${todo.length}. Check asins-review.csv, then run: npm run asins -- asins-review.csv`);
