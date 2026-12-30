@@ -2,8 +2,11 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
+import CoverRow from '../../components/CoverRow.astro';
 import AmazonLink from '../../components/AmazonLink.astro';
+import Stars from '../../components/Stars.astro';
 import Video from '../../components/Video.astro';
+import { coverDesign } from '../../lib/cover';
 import { allBooks, authorNote, formatDate, hasNote, seriesLabel, url, worthIndexing, type Book } from '../../lib/books';
 
 export async function getStaticPaths() {
@@ -60,22 +63,30 @@ const summary = plain || data.blurb || '';
 const description = summary.length > 155 ? `${summary.slice(0, 152).replace(/\s+\S*$/, '')}...` : summary;
 ---
 <Base title={`${data.title}${by}${note ? ': my notes' : ''}`} description={description} noindex={!worthIndexing(book)} schema={schema} type="book">
-  <article class="wrap book">
-    <div class="book-cover"><Cover book={book} /></div>
-    <div class="book-body">
-      <h1>{data.title}</h1>
-      <p class="book-by">{data.author}{data.year && <span>{data.year}</span>}</p>
-      <p class="status-line">
-        <span class:list={['fav', { plain: data.status !== 'read' }]}>{statusText}</span>
-        {data.owned && data.status !== 'shelf' && <span class="fav plain">On my shelf</span>}
-        {data.allTime ? <a class="fav" href="/favorites/">All-time favorite</a> : data.favorite && <span class="fav">Favorite</span>}
-        {data.rating && <span class="fav">{data.rating} out of 5</span>}
-      </p>
-      {hasNote(book) && <section class="my-note"><h2>What I thought</h2><div class="note"><Content /></div></section>}
-      {onAuthor && <section><h2>On {data.author}</h2><p>{onAuthor}</p></section>}
-      {data.videos.map((v) => <Video {...v} />)}
-      {data.blurb && <section><h2>What it's about</h2><p>{data.blurb}</p></section>}
-      <p class="actions"><AmazonLink book={book} button /></p>
+  <article>
+    <header class="stage" data-genre={data.genre} data-shade={coverDesign(book.id, data.title).shade}>
+      <div class="wrap book">
+        <div class="book-cover"><Cover book={book} eager /></div>
+        <div class="book-head">
+          <h1>{data.title}</h1>
+          <p class="book-by">{data.author}{data.year && <span>{data.year}</span>}</p>
+          <p class="status-line">
+            {data.rating && <Stars rating={data.rating} />}
+            <span class:list={['tag', { done: data.status === 'read' }]}>{statusText}</span>
+            {data.allTime ? <a class="fav" href="/favorites/">All-time favorite</a> : data.favorite && <span class="fav">Favorite</span>}
+            {data.owned && data.status !== 'shelf' && <span class="tag">On my shelf</span>}
+          </p>
+          <p class="actions"><AmazonLink book={book} button /></p>
+        </div>
+      </div>
+    </header>
+    <div class="wrap book book-rest">
+      <div class="book-body">
+        {hasNote(book) && <section class="my-note"><h2>What I thought</h2><div class="note"><Content /></div></section>}
+        {data.videos.map((v) => <Video {...v} />)}
+        {data.blurb && <section><h2>What it’s about</h2><p>{data.blurb}</p></section>}
+        {onAuthor && <section><h2>On {data.author}</h2><p>{onAuthor}</p></section>}
+      </div>
       <dl class="details">
         <div><dt>Genre</dt><dd>{data.genre}</dd></div>
         {data.series && <div><dt>Series</dt><dd>{seriesLabel(book)}</dd></div>}
@@ -86,6 +97,6 @@ const description = summary.length > 155 ? `${summary.slice(0, 152).replace(/\s+
   </article>
   <section class="wrap block">
     <h2>Near it on the shelf</h2>
-    <ul class="covers">{related.map((b) => <li><a href={url(b)}><Cover book={b} /><strong>{b.data.title}</strong><span>{b.data.author}</span></a></li>)}</ul>
+    <CoverRow books={related} />
   </section>
 </Base>

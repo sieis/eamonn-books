@@ -1,12 +1,23 @@
 ---
 import { url, type Book } from '../lib/books';
+import { coverDesign } from '../lib/cover';
 interface Props { books: Book[]; }
 const { books } = Astro.props;
 ---
-<ol class="hundred-grid" aria-label="The 100 books. Filled squares are books I've read.">
-  {books.map((b) => (
-    <li>
-      <a href={url(b)} class:list={{ done: b.data.status === 'read' }} title={b.data.title} aria-label={`${b.data.title}${b.data.status === 'read' ? ', read' : ''}`}>{b.data.list100}</a>
-    </li>
-  ))}
+<ol class="hundred-grid" aria-label="The 100 books. The ones in color are books I've read.">
+  {books.map((b) => {
+    const { title, status, genre, list100 } = b.data;
+    const done = status === 'read';
+    return (
+      <li>
+        <a
+          href={url(b)}
+          class:list={{ done }}
+          data-genre={done ? genre : undefined}
+          data-shade={done ? coverDesign(b.id, title).shade : undefined}
+          title={title}
+        >{list100}<span class="sr">, {title}{done && ', read'}</span></a>
+      </li>
+    );
+  })}
 </ol>

@@ -1,26 +1,24 @@
 ---
-import { hash, type Book } from '../lib/books';
-interface Props { book: Book; }
-const { book } = Astro.props;
+import { coverDesign } from '../lib/cover';
+import type { Book } from '../lib/books';
+interface Props { book: Book; eager?: boolean; }
+const { book, eager } = Astro.props;
 const { title, author, genre, cover } = book.data;
-const h = hash(book.id);
-const longest = Math.max(...title.split(/[\s-]/).map((w) => w.length));
-const byLength = title.length <= 12 ? 17 : title.length <= 24 ? 13 : title.length <= 42 ? 10.5 : 9;
-const size = Math.min(byLength, 126 / longest);
+const design = coverDesign(book.id, title);
 ---
 {
   cover ? (
-    <img class="cover cover-photo" src={cover} alt="" loading="lazy" width="200" height="300" />
+    <img class="cover cover-photo" src={cover} alt="" loading={eager ? 'eager' : 'lazy'} width="200" height="300" />
   ) : (
     <span
       class="cover"
       data-genre={genre}
-      data-shade={h % 3}
-      data-layout={(h >>> 4) % 4}
-      style={`--title:${size.toFixed(1)}cqi`}
+      data-shade={design.shade}
+      data-layout={design.layout}
+      style={`--title:${design.size}`}
       aria-hidden="true"
     >
-      <span class="cover-face">
+      <span class="cover-face" data-initial={design.layout === 4 ? design.initial : undefined}>
         <span class="cover-title">{title}</span>
         <span class="cover-author">{author}</span>
       </span>

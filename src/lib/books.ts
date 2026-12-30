@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import authors from '../data/authors.json';
 import site from '../data/site.json';
+export { hash } from './cover';
 
 export type Book = CollectionEntry<'books'>;
 
@@ -73,13 +74,6 @@ export const productUrl = (asin: string) => `https://www.amazon.com/dp/${asin}?t
 export function seriesLabel({ data }: Book) {
   if (!data.series) return '';
   return data.seriesNumber ? `${data.series}, book ${data.seriesNumber}` : data.series;
-}
-
-/** Small stable number from a string, so each book keeps the same cover design. */
-export function hash(s: string) {
-  let h = 2166136261;
-  for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-  return h >>> 0;
 }
 
 export function youtubeId(link: string) {

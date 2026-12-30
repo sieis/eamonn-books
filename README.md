@@ -79,6 +79,10 @@ Either option works:
 - **Access token.** Create a GitHub fine-grained token for this repo with Contents set to read and write, then choose "Sign In Using Access Token".
 - **GitHub button.** Create a GitHub OAuth app with the callback `https://api.netlify.com/auth/done`, then add its ID and secret to the Netlify project's OAuth settings.
 
+## How the editor looks
+
+Colors, fonts, tabs and filters for `/admin/` are in `public/admin/config.yml`. The drawn covers in its book list and the live preview come from `src/scripts/admin.ts`, which shares the cover design (`src/lib/cover.ts`) and styles (`src/styles/covers.css`) with the site.
+
 ## Run it locally
 
 ```sh

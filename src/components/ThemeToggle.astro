@@ -1,0 +1,40 @@
+<button type="button" class="theme" data-theme-toggle>
+  <span class="to-light">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
+    <span class="sr">Switch to light mode</span>
+  </span>
+  <span class="to-dark">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" /></svg>
+    <span class="sr">Switch to dark mode</span>
+  </span>
+</button>
+<noscript><style>.theme { display: none; }</style></noscript>
+<script>
+  // The choice lives in <meta name="color-scheme">, which Base.astro restores before the page paints.
+  const KEY = 'color-scheme';
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')!;
+  const bars = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
+  const colors = bars.map((m) => m.content);
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
+
+  const apply = (choice: string | null) => {
+    meta.content = choice ?? 'light dark';
+    bars.forEach((m, i) => (m.content = choice ? colors[choice === 'dark' ? 1 : 0] : colors[i]));
+  };
+
+  button.addEventListener('click', () => {
+    const preferred = system.matches ? 'dark' : 'light';
+    const showing = meta.content === 'light dark' ? preferred : meta.content;
+    const next = showing === 'dark' ? 'light' : 'dark';
+    // Matching the device again means following it again.
+    const choice = next === preferred ? null : next;
+    apply(choice);
+    try {
+      if (choice) localStorage.setItem(KEY, choice);
+      else localStorage.removeItem(KEY);
+    } catch {}
+  });
+  addEventListener('storage', (e) => e.key === KEY && apply(e.newValue));
+  apply(meta.content === 'light dark' ? null : meta.content);
+</script>

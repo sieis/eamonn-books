@@ -22,12 +22,14 @@ if (form) {
       el.hidden = !ok;
       if (ok) shown++;
     });
-    groups.forEach((g) => (g.hidden = !g.querySelector('[data-item]:not([hidden])')));
+    groups.forEach((g) => {
+      g.hidden = !g.querySelector('[data-item]:not([hidden])');
+      document.querySelector<HTMLElement>(`[data-jump] a[href="#${g.id}"]`)?.toggleAttribute('hidden', g.hidden);
+    });
     count.textContent = `${shown} ${shown === 1 ? 'book' : 'books'}`;
     empty.hidden = shown > 0;
   };
 
-  form.hidden = false;
   form.addEventListener('input', apply);
   form.addEventListener('submit', (e) => e.preventDefault());
   apply();

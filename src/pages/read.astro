@@ -10,15 +10,18 @@ const genres = GENRES.filter((g) => log.some((e) => e.book.data.genre === g));
 ---
 <Base title="Books I've read" description={`Notes on ${log.length} books Eamonn has finished, by year: classics, fantasy, sci-fi, thrillers, faith and more.`}>
   <div class="wrap page">
-    <h1>Books I've read</h1>
+    <h1>Books I’ve read</h1>
     <p class="lede">Newest first.</p>
-    <Filters genres={genres} favorites />
+    <Filters genres={genres} total={log.length} favorites />
+    <nav class="jump" data-jump aria-label="Jump to a year">
+      {years.map((year) => <a href={`#y${year || 'earlier'}`}>{year || 'Earlier'}</a>)}
+    </nav>
     {years.map((year) => {
       const entries = log.filter((e) => e.year === year);
       return (
-        <section class="year" data-group>
+        <section class="year" id={`y${year || 'earlier'}`} data-group>
           <h2>{year || 'Earlier'} <small>{entries.length} {entries.length === 1 ? 'book' : 'books'}</small></h2>
-          <ul class="entries">{entries.map((e) => <Entry book={e.book} date={e.date} />)}</ul>
+          <ul class="entries two">{entries.map((e) => <Entry book={e.book} date={e.date} />)}</ul>
         </section>
       );
     })}
