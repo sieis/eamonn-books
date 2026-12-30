@@ -11,6 +11,7 @@ moods:
   - "practical"
   - "short"
 blurb: "A short argument for quitting the wrong things so you can push through the right one."
+asin: "1591841666"
 ---
 
 A short read you can finish in one or two sittings about persevering through the "dip" of new ventures after the newness wears off. Perhaps more importantly, about the courage to quit ventures that are going nowhere.

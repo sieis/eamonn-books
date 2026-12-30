@@ -8,4 +8,5 @@ genre: "Fiction"
 status: "read"
 owned: true
 blurb: "A sixteen-year-old Texan rides into Mexico looking for the cowboy life."
+asin: "0679744398"
 ---

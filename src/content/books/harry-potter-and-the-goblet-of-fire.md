@@ -10,4 +10,5 @@ owned: true
 finished:
   - "2026-02-15"
 blurb: "Harry is entered against his will in a deadly tournament between three schools."
+asin: "1338299174"
 ---

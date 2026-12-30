@@ -7,4 +7,5 @@ year: 1945
 genre: "Sci-fi"
 status: "want"
 blurb: "A young couple in an English college town is pulled into opposite sides of a plot to remake humanity."
+asin: "0743234928"
 ---

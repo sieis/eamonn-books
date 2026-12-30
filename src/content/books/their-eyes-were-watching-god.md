@@ -6,4 +6,5 @@ genre: "Classic"
 status: "someday"
 list100: 98
 blurb: "Janie Crawford tells of three marriages and how she found her own voice."
+asin: "0061120065"
 ---

@@ -12,6 +12,7 @@ moods:
   - "faith"
   - "short"
 blurb: "Three short lectures on what happens to people when objective value is taught away."
+asin: "0060652942"
 ---
 
 Tougher read by Lewis. Very interesting theme overall; had trouble staying with it in the middle. Probably too much non-fiction at the front of the year😀

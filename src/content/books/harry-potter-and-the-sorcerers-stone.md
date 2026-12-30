@@ -8,4 +8,5 @@ genre: "Fantasy"
 status: "read"
 owned: true
 blurb: "An orphan learns on his eleventh birthday that he is a wizard."
+asin: "133829914X"
 ---

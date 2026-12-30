@@ -6,4 +6,5 @@ genre: "Faith"
 status: "read"
 owned: true
 blurb: "A practical guide to helping new Christians grow and teach others."
+asin: "031037281X"
 ---

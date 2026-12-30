@@ -10,4 +10,5 @@ owned: true
 finished:
   - "2026-02-17"
 blurb: "A philologist is kidnapped to Mars and finds it far less fallen than Earth."
+asin: "0743234901"
 ---

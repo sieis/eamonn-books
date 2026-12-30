@@ -12,6 +12,7 @@ moods:
   - "faith"
   - "short"
 blurb: "Lewis asks how a good God and human suffering can both be real."
+asin: "0060652969"
 ---
 
 Dove back into Lewis. Great discussion of pain that I'll probably return to once it's sunk in more.

@@ -6,4 +6,5 @@ genre: "Classic"
 status: "someday"
 list100: 41
 blurb: "You are the main character, and every novel you begin breaks off after its first chapter."
+asin: "0156439611"
 ---

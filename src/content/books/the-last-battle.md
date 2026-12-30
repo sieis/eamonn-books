@@ -7,4 +7,5 @@ year: 1956
 genre: "Fantasy"
 status: "read"
 blurb: "A false Aslan brings Narnia to its end, and to what comes after."
+asin: "0064405036"
 ---

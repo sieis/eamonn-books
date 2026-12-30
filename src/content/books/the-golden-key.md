@@ -10,6 +10,7 @@ moods:
   - "faith"
   - "short"
 blurb: "A pocket-size essay on prayer: stop thinking about the trouble and think about God."
+asin: "0875167373"
 ---
 
 Concise, thoughtful, proactive and prodding essays about practical spirituality. The essence of how "get busy living or get busy dying" could be manifest in my daily life. A poignant reminder that if nothing changes, nothing changes.

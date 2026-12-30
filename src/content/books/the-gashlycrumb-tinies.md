@@ -6,4 +6,5 @@ genre: "Fiction"
 status: "read"
 owned: true
 blurb: "An alphabet of children meeting grim ends, in rhyme."
+asin: "0151003084"
 ---

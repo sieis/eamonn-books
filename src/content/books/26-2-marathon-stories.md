@@ -6,4 +6,5 @@ genre: "Nonfiction"
 status: "read"
 owned: true
 blurb: "Marathon history and lore, told mile by mile."
+asin: "159486330X"
 ---

@@ -13,6 +13,7 @@ moods:
   - "short"
 list100: 7
 blurb: "Kicked out of prep school, Holden Caulfield wanders New York for a weekend of grief, wit and phonies."
+asin: "0316769487"
 ---
 
 Like Gatsby, which is praised in this book, I enjoyed my re-read of Catcher while at times questioning the high place I've held it through the years. However, by the end it had solidified its mark as unique, enjoyable and fun weekend trip inside the witty head of Holden Caulfield.

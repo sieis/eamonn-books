@@ -12,6 +12,7 @@ moods:
   - "moving"
 list100: 4
 blurb: "Scout Finch watches her father defend an innocent Black man in 1930s Alabama."
+asin: "0060935464"
 ---
 
 Fantastic. I remembered a couple character names from high school, but nothing of the story. And I'm so glad. This was a truly moving, well written and memorable novel. Highly recommend.

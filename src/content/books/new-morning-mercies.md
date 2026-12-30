@@ -6,4 +6,5 @@ genre: "Faith"
 status: "read"
 owned: true
 blurb: "A year of daily readings, each one a reminder of the gospel."
+asin: "1433541386"
 ---

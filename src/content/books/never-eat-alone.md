@@ -10,6 +10,7 @@ order: 1
 moods:
   - "practical"
 blurb: "A networking book built on generosity: connect people, share what you have and follow up."
+asin: "0385346654"
 ---
 
 Good advice; much of it you hopefully know already if you're 30+ and a good primer if you're in 20s.

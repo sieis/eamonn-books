@@ -5,4 +5,5 @@ year: 2016
 genre: "Faith"
 status: "reading"
 blurb: "Essays, interviews and talks by the philosopher and teacher of spiritual formation."
+asin: "0062296132"
 ---

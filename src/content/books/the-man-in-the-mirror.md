@@ -6,4 +6,5 @@ genre: "Faith"
 status: "read"
 owned: true
 blurb: "A look at the pressures men face with work, money, family and faith."
+asin: "0310331757"
 ---

@@ -6,4 +6,5 @@ genre: "Faith"
 status: "read"
 owned: true
 blurb: "Puritan prayers and devotions, collected and set as short poems."
+asin: "0851512283"
 ---

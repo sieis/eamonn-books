@@ -10,6 +10,7 @@ order: 9
 moods:
   - "page-turner"
 blurb: "Twenty years after a pandemic, a traveling troupe performs Shakespeare for the survivors."
+asin: "0804172447"
 ---
 
 Like McCarthy's The Road, only the PG-13 version with simultaneously more and less hope depending on the chapter.

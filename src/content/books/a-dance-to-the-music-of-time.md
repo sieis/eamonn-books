@@ -6,4 +6,5 @@ genre: "Classic"
 status: "someday"
 list100: 62
 blurb: "Twelve novels follow one circle of English friends and rivals across half a century."
+asin: "0226677141"
 ---

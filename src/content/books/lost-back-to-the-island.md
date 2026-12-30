@@ -6,4 +6,5 @@ genre: "Nonfiction"
 status: "read"
 owned: true
 blurb: "A critical companion to the TV series, season by season."
+asin: "141975050X"
 ---

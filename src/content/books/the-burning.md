@@ -13,6 +13,7 @@ moods:
   - "family"
   - "short"
 blurb: "The Guardians look for allies in the north before a final battle with the Pure Ones."
+asin: "0439405629"
 ---
 
 Book 6 in Ga'Hoole series

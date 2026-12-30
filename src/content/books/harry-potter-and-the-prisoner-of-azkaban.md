@@ -8,4 +8,5 @@ genre: "Fantasy"
 status: "read"
 owned: true
 blurb: "A convict escapes the wizard prison and seems to be coming for Harry."
+asin: "1338299166"
 ---

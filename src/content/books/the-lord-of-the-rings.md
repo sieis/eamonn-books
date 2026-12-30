@@ -7,4 +7,5 @@ status: "someday"
 owned: true
 list100: 5
 blurb: "A hobbit carries a ring of terrible power toward the one fire that can destroy it."
+asin: "0544003411"
 ---

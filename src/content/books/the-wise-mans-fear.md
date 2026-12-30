@@ -10,6 +10,7 @@ owned: true
 blurb: "Day two of Kvothe's story takes him from the University to the Fae and beyond."
 moods:
   - "big-world"
+asin: "0756407915"
 ---
 
 Totally worth it, even though we may never see the final book.

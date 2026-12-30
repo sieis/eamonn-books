@@ -6,4 +6,5 @@ genre: "Classic"
 status: "someday"
 list100: 47
 blurb: "Pip, a blacksmith's apprentice, comes into money from a benefactor he has guessed wrong."
+asin: "0141439564"
 ---

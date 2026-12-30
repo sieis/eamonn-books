@@ -8,4 +8,5 @@ genre: "Fantasy"
 status: "read"
 owned: true
 blurb: "Something is turning students to stone at Hogwarts."
+asin: "1338299158"
 ---

@@ -13,6 +13,7 @@ moods:
   - "family"
   - "short"
 blurb: "Soren's mentor Ezylryb goes missing, and the young owls set out to find him."
+asin: "0439405599"
 ---
 
 Third book in the Ga'Hoole series my son is reading. About the rescue of one of the owls' instructors. We get introduced to the big villain (I assume) of the series.

@@ -12,6 +12,7 @@ order: 5
 moods:
   - "short"
 blurb: "A family's new seaside house comes with a drowned boy, a sunken ship and an old debt."
+asin: "0316044806"
 ---
 
 Loved this author's Shadow of the Wind book. PoM is a young adult thriller/mystery. Not groundbreaking, but enjoyable.

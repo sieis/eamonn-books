@@ -6,4 +6,5 @@ genre: "Classic"
 status: "someday"
 list100: 61
 blurb: "On his fourteenth birthday, John Grimes wrestles with his stepfather, his church and himself in Harlem."
+asin: "0375701877"
 ---

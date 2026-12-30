@@ -6,4 +6,5 @@ genre: "Classic"
 status: "someday"
 list100: 58
 blurb: "The Compson family falls apart in Mississippi, told by three brothers and one outside voice."
+asin: "0679732241"
 ---

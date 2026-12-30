@@ -6,4 +6,5 @@ genre: "Fantasy"
 status: "shelf"
 owned: true
 blurb: "The myths behind Middle-earth, from its creation to the end of the First Age."
+asin: "0544338014"
 ---

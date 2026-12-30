@@ -6,4 +6,5 @@ genre: "Faith"
 status: "read"
 owned: true
 blurb: "The notebooks Lewis kept after his wife died."
+asin: "0060652381"
 ---

@@ -7,4 +7,5 @@ genre: "Young readers"
 status: "shelf"
 owned: true
 blurb: "Two childhood friends end up on opposite sides of the war between Empire and Rebellion."
+asin: "1484724984"
 ---

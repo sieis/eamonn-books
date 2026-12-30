@@ -13,6 +13,7 @@ moods:
   - "family"
   - "short"
 blurb: "A young barn owl is snatched and taken to a school that breaks the minds of owlets."
+asin: "0439405572"
 ---
 
 My son's reading this series about owls being abducted and brainwashed. Solid first middle-grade entry.

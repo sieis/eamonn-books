@@ -6,4 +6,5 @@ genre: "Faith"
 status: "read"
 owned: true
 blurb: "What the Bible says about earning, owning and giving money away."
+asin: "0842353607"
 ---

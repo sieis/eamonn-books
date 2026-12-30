@@ -14,6 +14,7 @@ moods:
   - "page-turner"
   - "short"
 blurb: "Murderbot goes back to the mine where it may have killed people, with a sarcastic ship for company."
+asin: "1250186927"
 ---
 
 Sequel to All Systems Red. Another quick, pretty tight sci-fi mystery AI adventure.

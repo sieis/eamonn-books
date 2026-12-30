@@ -8,4 +8,5 @@ genre: "Fantasy"
 status: "read"
 owned: true
 blurb: "Harry, Ron and Hermione leave school to destroy what keeps Voldemort alive."
+asin: "1338299204"
 ---

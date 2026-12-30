@@ -6,4 +6,5 @@ genre: "Sci-fi"
 status: "someday"
 list100: 46
 blurb: "Earth is demolished for a bypass, and Arthur Dent escapes in his dressing gown."
+asin: "0345391802"
 ---

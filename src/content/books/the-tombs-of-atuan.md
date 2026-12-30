@@ -8,4 +8,5 @@ genre: "Fantasy"
 status: "read"
 owned: true
 blurb: "A girl raised to serve nameless powers finds a thief in her labyrinth."
+asin: "1442459905"
 ---
