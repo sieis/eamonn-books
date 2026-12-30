@@ -15,6 +15,9 @@
   --sans: var(--font-sans-ext), var(--font-sans);
   accent-color: var(--accent);
 }
+/* The switch in the header sets this meta tag. Without a choice, the device decides. */
+:root:has(> head > meta[name='color-scheme'][content='light']) { color-scheme: light; }
+:root:has(> head > meta[name='color-scheme'][content='dark']) { color-scheme: dark; }
 
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
@@ -41,10 +44,18 @@ a:hover { text-decoration-thickness: 2px; }
 /* Header and footer */
 .site-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 1.25rem; }
 .brand { font: 700 1.25rem/1.4 var(--serif); color: var(--ink); text-decoration: none; }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.site-header nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
 .site-header nav a { color: var(--soft); text-decoration: none; padding-block: 0.5rem; white-space: nowrap; }
 .site-header nav a:hover { color: var(--ink); }
 .site-header nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px var(--accent); }
+.theme { align-self: center; padding: 0.5rem; margin: -0.5rem -0.5rem -0.5rem -1rem; border: 0; border-radius: 4px; background: none; color: var(--soft); cursor: pointer; }
+.theme:hover { color: var(--ink); background: var(--wash); }
+.theme svg { display: block; }
+.to-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) { .to-light { display: block; } .to-dark { display: none; } }
+}
+:root:has(> head > meta[name='color-scheme'][content='dark']) { .to-light { display: block; } .to-dark { display: none; } }
 .site-footer { margin-top: 5rem; border-top: 1px solid var(--line); padding-block: 2rem 3rem; font-size: 0.9375rem; color: var(--soft); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem 3rem; justify-content: space-between; }
 .disclosure { max-width: 34rem; }
@@ -176,7 +187,7 @@ a.fav:hover { text-decoration: underline; }
 /* Book page: the top band takes a tint of the book's own cloth */
 .stage { background: var(--wash); }
 @supports (color: oklch(from red l c h)) {
-  .stage { background: light-dark(oklch(from var(--cloth) 0.915 min(c, 0.02) h), oklch(from var(--cloth) 0.29 min(c, 0.055) h)); }
+  .stage { background: light-dark(oklch(from var(--cloth) 0.915 min(c, 0.02) h), oklch(from var(--cloth) 0.235 min(c, 0.035) h)); }
 }
 .book { display: grid; grid-template-columns: 17rem minmax(0, 40rem); gap: 2rem 4rem; }
 .stage .book { padding-top: clamp(1.5rem, 4vw, 3.5rem); align-items: end; }
@@ -216,6 +227,10 @@ a.fav:hover { text-decoration: underline; }
   .book-cover { width: 10rem; margin-bottom: 0; }
   .book-head { padding-bottom: 2rem; }
   .book-body, .book-rest .details { grid-column: 1; grid-row: auto; margin-top: 0; }
+}
+@media (max-width: 44rem) {
+  .theme { margin-left: auto; }
+  .site-header nav { order: 1; width: 100%; margin: 0; }
 }
 @media (max-width: 36rem) {
   .now ul { display: grid; gap: 1rem; }
