@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import Shelf from '../components/Shelf.astro';
+import Cover from '../components/Cover.astro';
+import Entry from '../components/Entry.astro';
+import Hundred from '../components/Hundred.astro';
+import { allBooks, readingLog, the100, url, hasNote, hash } from '../lib/books';
+const books = await allBooks();
+const log = readingLog(books);
+const finished = [...new Map(log.map((e) => [e.book.id, e.book])).values()];
+const now = books.filter((b) => b.data.status === 'reading');
+const favorites = finished.filter((b) => b.data.favorite && hasNote(b)).slice(0, 6);
+const latest = finished.slice(0, 6);
+const hundred = the100(books);
+const done = hundred.filter((b) => b.data.status === 'read').length;
+const next = books.filter((b) => b.data.status === 'want').sort((a, b) => hash(a.id) - hash(b.id));
+const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: "Eamonn's Books", url: Astro.site?.href };
+---
+<Base title="Eamonn's Books: what I've read and what I thought" description="Short, honest notes on the books Eamonn Cottrell has read, the ones waiting on the list, and a slow run at 100 great novels." schema={schema}>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Books I've read, and what I thought of them</h1>
+      <p class="lede">I'm Eamonn. This shelf holds {finished.length} books I've finished, with a short note on most of them. I also keep a list of what's next and a tally against 100 great novels.</p>
+      <p class="actions"><a class="button" href="/pick-one/">Pick one for me</a><a class="button quiet" href="/read/">See every note</a></p>
+    </div>
+    <Shelf books={finished} />
+  </section>
+
+  {now.length > 0 && (
+    <section class="wrap block">
+      <h2>Reading now</h2>
+      <ul class="covers">{now.map((b) => <li><a href={url(b)}><Cover book={b} /><strong>{b.data.title}</strong><span>{b.data.author}</span></a></li>)}</ul>
+    </section>
+  )}
+
+  <section class="wrap block">
+    <div class="block-head"><h2>Finished most recently</h2><a href="/read/">All {finished.length} books</a></div>
+    <ul class="covers">{latest.map((b) => <li><a href={url(b)}><Cover book={b} /><strong>{b.data.title}</strong><span>{b.data.author}</span></a></li>)}</ul>
+  </section>
+
+  <section class="wrap block">
+    <div class="block-head"><h2>The ones I'd hand you first</h2><a href="/pick-one/">Pick by mood</a></div>
+    <ul class="entries two">{favorites.map((b) => <Entry book={b} />)}</ul>
+  </section>
+
+  <section class="wash block">
+    <div class="wrap hundred-promo">
+      <div>
+        <h2>{done} down, {100 - done} to go</h2>
+        <p>One hundred novels that keep turning up on lists of books to read before you die. I may never finish them all. I'd like to be better read among them.</p>
+        <p><a class="button quiet" href="/the-100/">See the 100</a></p>
+      </div>
+      <Hundred books={hundred} />
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="block-head"><h2>Waiting on my list</h2><a href="/want-to-read/">All {next.length} books</a></div>
+    <ul class="covers">{next.slice(0, 6).map((b) => <li><a href={url(b)}><Cover book={b} /><strong>{b.data.title}</strong><span>{b.data.author}</span></a></li>)}</ul>
+  </section>
+</Base>

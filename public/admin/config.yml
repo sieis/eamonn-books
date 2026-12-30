@@ -1,0 +1,100 @@
+backend:
+  name: github
+  repo: sieis/eamonn-books
+  branch: main
+
+media_folder: public/uploads
+public_folder: /uploads
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: books
+    label: Books
+    label_singular: Book
+    folder: src/content/books
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    identifier_field: title
+    slug: "{{title}}"
+    summary: "{{title}} ({{status}})"
+    sortable_fields: [title, author, year]
+    view_filters:
+      - { label: Read, field: status, pattern: "^read$" }
+      - { label: Reading now, field: status, pattern: "^reading$" }
+      - { label: Want to read, field: status, pattern: "^want$" }
+      - { label: Favorites, field: favorite, pattern: true }
+    view_groups:
+      - { label: Status, field: status }
+      - { label: Genre, field: genre }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: author, label: Author, widget: string, required: false }
+      - name: status
+        label: Status
+        widget: select
+        default: want
+        options:
+          - { label: Want to read, value: want }
+          - { label: Reading now, value: reading }
+          - { label: Read, value: read }
+          - { label: Someday (only on the 100 list), value: someday }
+      - name: genre
+        label: Genre
+        widget: select
+        options: [Classic, Fiction, Fantasy, Sci-fi, Thriller, Faith, Nonfiction, Young readers]
+      - name: finished
+        label: Finished
+        widget: list
+        required: false
+        hint: "2026, 2026-02 or 2026-02-15. For a reread, add a comma and the new date."
+      - { name: body, label: What I thought, widget: markdown, required: false }
+      - { name: favorite, label: Favorite, widget: boolean, required: false, default: false }
+      - { name: reread, label: This was a reread, widget: boolean, required: false, default: false }
+      - { name: rating, label: Rating out of 5, widget: number, value_type: float, min: 0.5, max: 5, step: 0.5, required: false }
+      - name: moods
+        label: Recommend it for
+        widget: select
+        multiple: true
+        required: false
+        hint: Leave empty to keep it off the Pick one page.
+        options:
+          - { label: Keep me up late, value: page-turner }
+          - { label: Drop me in a big world, value: big-world }
+          - { label: Make me feel something, value: moving }
+          - { label: Something short, value: short }
+          - { label: Something dark, value: dark }
+          - { label: Feed my faith, value: faith }
+          - { label: Teach me something useful, value: practical }
+          - { label: Read it with a kid, value: family }
+      - name: videos
+        label: Videos
+        widget: list
+        required: false
+        fields:
+          - { name: title, label: Title, widget: string }
+          - { name: url, label: YouTube link, widget: string }
+      - { name: amazon, label: Amazon affiliate link, widget: string, required: false }
+      - { name: asin, label: ASIN, widget: string, required: false, hint: "Used with your Amazon tag when there is no affiliate link above." }
+      - { name: link, label: Other link, widget: string, required: false, hint: "Replaces the Amazon link, for a free edition." }
+      - { name: blurb, label: What it's about, widget: text, required: false }
+      - { name: year, label: Year published, widget: number, value_type: int, required: false }
+      - { name: series, label: Series, widget: string, required: false }
+      - { name: seriesNumber, label: Number in series, widget: number, value_type: float, required: false }
+      - { name: cover, label: Cover image, widget: image, required: false, hint: "Optional. Without one, the site draws a cover." }
+      - { name: list100, label: Number on the 100 list, widget: number, value_type: int, min: 1, max: 100, required: false }
+      - { name: order, label: Order within the year, widget: number, value_type: int, required: false, hint: "Only for books with a year and no date. Higher is later." }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Site settings
+        file: src/data/site.json
+        fields:
+          - { name: amazonTag, label: Amazon tag, widget: string, required: false, hint: "Looks like yourname-20" }
+          - { name: youtube, label: YouTube, widget: string }
+          - { name: newsletter, label: Newsletter, widget: string }
+          - { name: authorsToExplore, label: Authors to explore, widget: list, required: false }

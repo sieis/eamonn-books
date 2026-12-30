@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import Cover from './Cover.astro';
+import AmazonLink from './AmazonLink.astro';
+import { formatDate, hasNote, searchText, seriesLabel, url, type Book } from '../lib/books';
+interface Props { book: Book; date?: string; }
+const { book, date } = Astro.props;
+const { data } = book;
+const { Content } = await render(book);
+const facts = [data.genre, seriesLabel(book), date && date.length > 4 && `Finished ${formatDate(date)}`, data.reread && 'Reread'].filter(Boolean);
+---
+<li
+  class="entry"
+  data-item
+  data-search={searchText(book)}
+  data-genre-name={data.genre}
+  data-favorite={data.favorite ? '' : undefined}
+  data-moods={data.moods.join(' ')}
+>
+  <a class="entry-cover" href={url(book)} tabindex="-1" aria-hidden="true"><Cover book={book} /></a>
+  <div class="entry-body">
+    <h3><a href={url(book)}>{data.title}</a></h3>
+    <p class="byline">
+      {data.author}{data.favorite && <span class="fav">Favorite</span>}{data.videos.length > 0 && <span class="fav">Video</span>}
+    </p>
+    {hasNote(book) ? <div class="note"><Content /></div> : <p class="blurb">{data.blurb}</p>}
+    <p class="facts">{facts.map((f) => <span>{f}</span>)}<AmazonLink book={book} /></p>
+  </div>
+</li>
