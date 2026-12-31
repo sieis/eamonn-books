@@ -1,54 +1,83 @@
-/* Book cloth: one family of colors per genre, three shades in each */
-[data-genre] { --cloth: #27506f; --foil: #ddf0ee; }
-[data-genre='Classic'] { --cloth: #6b2230; --foil: #f2d9ae; }
-[data-genre='Classic'][data-shade='1'] { --cloth: #7f3327; }
-[data-genre='Classic'][data-shade='2'] { --cloth: #44202f; }
-[data-genre='Fiction'] { --cloth: #17445a; }
-[data-genre='Fiction'][data-shade='1'] { --cloth: #0f5e66; }
-[data-genre='Fantasy'] { --cloth: #3d2a63; --foil: #f4c95d; }
-[data-genre='Fantasy'][data-shade='1'] { --cloth: #55306f; }
-[data-genre='Fantasy'][data-shade='2'] { --cloth: #2b2a5e; }
-[data-genre='Sci-fi'] { --cloth: #12262f; --foil: #8fe3c8; }
-[data-genre='Sci-fi'][data-shade='1'] { --cloth: #0c4040; }
-[data-genre='Sci-fi'][data-shade='2'] { --cloth: #1c2f52; }
-[data-genre='Thriller'] { --cloth: #232528; --foil: #ffb48f; }
-[data-genre='Thriller'][data-shade='1'] { --cloth: #6e1f14; --foil: #ffd8c4; }
-[data-genre='Thriller'][data-shade='2'] { --cloth: #343a40; }
-[data-genre='Faith'] { --cloth: #bdd2c5; --foil: #1b3a34; }
-[data-genre='Faith'][data-shade='1'] { --cloth: #dfd2a9; }
-[data-genre='Faith'][data-shade='2'] { --cloth: #c1cddd; }
-[data-genre='Nonfiction'] { --cloth: #e2a72e; --foil: #2b1d06; }
-[data-genre='Nonfiction'][data-shade='1'] { --cloth: #e8c24d; }
-[data-genre='Nonfiction'][data-shade='2'] { --cloth: #dd9330; }
-[data-genre='Young readers'] { --cloth: #f08f61; --foil: #20233f; }
-[data-genre='Young readers'][data-shade='1'] { --cloth: #74bd96; }
-[data-genre='Young readers'][data-shade='2'] { --cloth: #f1a9a0; }
+/* Cloth and foil stay the same in both themes, including the editor preview. */
+[data-genre] { --cloth: #214c55; --foil: #fff1ce; }
+[data-genre='Classic'] { --cloth: #852f27; }
+[data-genre='Classic'][data-shade='1'] { --cloth: #384a3a; }
+[data-genre='Classic'][data-shade='2'] { --cloth: #c7381d; }
+[data-genre='Fiction'] { --cloth: #23514a; }
+[data-genre='Fiction'][data-shade='1'] { --cloth: #965333; }
+[data-genre='Fiction'][data-shade='2'] { --cloth: #384960; }
+[data-genre='Fantasy'] { --cloth: #273c50; --foil: #f7dfad; }
+[data-genre='Fantasy'][data-shade='1'] { --cloth: #543749; }
+[data-genre='Fantasy'][data-shade='2'] { --cloth: #65302d; }
+[data-genre='Sci-fi'] { --cloth: #232925; }
+[data-genre='Sci-fi'][data-shade='1'] { --cloth: #2e515d; }
+[data-genre='Sci-fi'][data-shade='2'] { --cloth: #ad351d; }
+[data-genre='Thriller'] { --cloth: #322830; }
+[data-genre='Thriller'][data-shade='1'] { --cloth: #b3331c; }
+[data-genre='Thriller'][data-shade='2'] { --cloth: #524437; }
+[data-genre='Faith'] { --cloth: #526041; }
+[data-genre='Faith'][data-shade='1'] { --cloth: #ebdbb8; --foil: #313a2a; }
+[data-genre='Faith'][data-shade='2'] { --cloth: #a2b8b2; --foil: #1a2b2a; }
+[data-genre='Nonfiction'] { --cloth: #dda245; --foil: #281f15; }
+[data-genre='Nonfiction'][data-shade='1'] { --cloth: #e8bb62; }
+[data-genre='Nonfiction'][data-shade='2'] { --cloth: #d8884a; }
+[data-genre='Young readers'] { --cloth: #bd4626; }
+[data-genre='Young readers'][data-shade='1'] { --cloth: #366054; }
+[data-genre='Young readers'][data-shade='2'] { --cloth: #ebc993; --foil: #362620; }
 
-/* Drawn covers */
-.cover { display: block; width: 100%; aspect-ratio: 2 / 3; container-type: inline-size; border-radius: 2px 4px 4px 2px; background: linear-gradient(90deg, #0003 0 2%, #fff2 3.2%, #0000 6%), var(--cloth); color: var(--foil); box-shadow: 0 1px 2px #0003, 0 8px 18px -10px #0007; overflow: hidden; }
-.cover-photo { object-fit: cover; height: auto; }
-.cover-face { position: relative; display: flex; flex-direction: column; height: 100%; padding: 11cqi 9cqi 9cqi 13cqi; }
-.cover-title { font: 650 var(--title, 12cqi)/1.08 var(--serif); letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; }
-.cover-author { font: 550 6.6cqi/1.25 var(--sans); }
-.cover[data-layout='0'] .cover-author { margin-top: auto; padding-top: 5cqi; border-top: 0.8cqi solid; }
-.cover[data-layout='1'] .cover-face { justify-content: space-between; text-align: center; align-items: center; padding: 17cqi 13cqi 15cqi 16cqi; }
-.cover[data-layout='1'] .cover-face::before { content: ''; position: absolute; inset: 7cqi 6cqi 7cqi 10cqi; border: 0.7cqi solid; outline: 0.4cqi solid; outline-offset: -2.6cqi; opacity: 0.75; }
-.cover[data-layout='2'] .cover-face { justify-content: flex-end; gap: 4cqi; }
-.cover[data-layout='2'] .cover-face::before { content: ''; position: absolute; top: 12cqi; left: 13cqi; width: 34cqi; aspect-ratio: 1; border-radius: 50%; background: currentcolor; }
-.cover[data-layout='3'] .cover-face { padding-left: 0; padding-right: 0; }
-.cover[data-layout='3'] .cover-title { margin-block: 14cqi auto; padding: 8cqi 7cqi 8cqi 13cqi; background: var(--foil); color: var(--cloth); }
-.cover[data-layout='3'] .cover-author { padding-inline: 13cqi 7cqi; }
-/* 4: an outsized initial */
-.cover[data-layout='4'] .cover-face { justify-content: space-between; }
-.cover[data-layout='4'] .cover-face::before { content: attr(data-initial); position: absolute; right: 2cqi; bottom: 4cqi; font: 700 105cqi/0.8 var(--serif); opacity: 0.16; }
-.cover[data-layout='4'] :is(.cover-title, .cover-author) { position: relative; }
-/* 5: rings rising from the foot */
-.cover[data-layout='5'] .cover-face { gap: 4cqi; }
-.cover[data-layout='5'] .cover-face::before { content: ''; position: absolute; inset: 72cqi 0 0 5cqi; background: repeating-radial-gradient(circle at 50% 112%, #0000 0 6cqi, currentcolor 6.4cqi 7.4cqi, #0000 7.8cqi 9cqi); opacity: 0.8; }
-/* 6: a horizon */
-.cover[data-layout='6'] .cover-face { gap: 4cqi; }
-.cover[data-layout='6'] .cover-face::before { content: ''; position: absolute; inset: 88cqi 0 0 5cqi; background: linear-gradient(currentcolor 0 3cqi, #0000 0 11cqi, currentcolor 0 16cqi, #0000 0 23cqi, currentcolor 0 31cqi, #0000 0 37cqi, currentcolor 0); }
-/* 7: a peak */
-.cover[data-layout='7'] .cover-face { justify-content: space-between; }
-.cover[data-layout='7'] .cover-face::before { content: ''; position: absolute; inset: 78cqi 0 0 5cqi; background: currentcolor; clip-path: polygon(0 62%, 34% 12%, 52% 42%, 68% 24%, 100% 66%, 100% 100%, 0 100%); }
-.cover[data-layout='7'] .cover-author { position: relative; color: var(--cloth); }
+/* Inherit the ink color to print the same plate on a jacket or a spine. */
+.plate {
+  display: block;
+  background: currentColor;
+  mask: url('/art/plates.webp') var(--x, 0%) var(--y, 0%) / 400% 300% no-repeat;
+}
+:is([data-plate='river'], [data-plate='dove'], [data-plate='mountains']) { --x: 33.333%; }
+:is([data-plate='castle'], [data-plate='oak'], [data-plate='key']) { --x: 66.667%; }
+:is([data-plate='planet'], [data-plate='fox'], [data-plate='whale']) { --x: 100%; }
+:is([data-plate='raven'], [data-plate='dove'], [data-plate='oak'], [data-plate='fox']) { --y: 50%; }
+:is([data-plate='lantern'], [data-plate='mountains'], [data-plate='key'], [data-plate='whale']) { --y: 100%; }
+
+.cover {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 2 / 3;
+  container-type: inline-size;
+  border-radius: 2px 4px 4px 2px;
+  background: linear-gradient(90deg, #0003, #fff3 2%, #0003 4%, #fff1 5%, transparent 7%), url('/art/grain.svg'), var(--cloth);
+  color: var(--foil);
+  box-shadow: inset 0 0 0 1px #0002, 0 2px 2px #20140240, 0 8px 14px -8px #20140280;
+  overflow: clip;
+}
+.cover-photo { object-fit: cover; block-size: auto; }
+.cover-face {
+  box-sizing: border-box;
+  position: relative;
+  block-size: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 5cqi;
+  padding: 14cqi 11cqi 12cqi 15cqi;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.cover-title { font: 700 var(--title, 12cqi)/1.08 var(--serif); letter-spacing: -0.025em; }
+.cover-author { font: 650 6.6cqi/1.2 var(--sans); }
+.cover .plate { block-size: 100%; max-inline-size: 64cqi; max-block-size: 64cqi; aspect-ratio: 1; place-self: center; }
+.cover[data-layout='0'] .cover-face::before {
+  content: '';
+  position: absolute;
+  inset: 6cqi 5cqi 6cqi 9cqi;
+  border: 0.65cqi solid;
+  outline: 0.35cqi solid;
+  outline-offset: -2.3cqi;
+  opacity: 0.8;
+}
+.cover[data-layout='1'] .cover-face { text-align: start; justify-items: start; }
+.cover[data-layout='1'] .cover-author { inline-size: 100%; border-block-start: 0.8cqi solid; padding-block-start: 4cqi; }
+.cover[data-layout='2'] .cover-face { grid-template-rows: minmax(0, 1fr) auto auto; }
+.cover[data-layout='2'] .plate { grid-row: 1; }
+.cover[data-layout='3'] .cover-face { padding-inline: 0; }
+.cover[data-layout='3'] .cover-title { inline-size: 100%; box-sizing: border-box; padding: 7cqi 10cqi 7cqi 14cqi; background: var(--foil); color: var(--cloth); }
+.cover[data-layout='3'] .cover-author { padding-inline: 10cqi; }

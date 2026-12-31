@@ -10,12 +10,12 @@ export const GENRES = [
 ] as const;
 
 export const MOODS = [
-  { id: 'page-turner', label: 'Keep me up late' },
-  { id: 'big-world', label: 'Drop me in a big world' },
-  { id: 'moving', label: 'Make me feel something' },
-  { id: 'short', label: 'Something short' },
-  { id: 'dark', label: 'Something dark' },
-  { id: 'faith', label: 'Feed my faith' },
-  { id: 'practical', label: 'Teach me something useful' },
-  { id: 'family', label: 'Read it with a kid' },
+  { id: 'page-turner', label: 'Keep me up late', plate: 'lantern' },
+  { id: 'big-world', label: 'Drop me in a big world', plate: 'castle' },
+  { id: 'moving', label: 'Make me feel something', plate: 'river' },
+  { id: 'short', label: 'Something short', plate: 'fox' },
+  { id: 'dark', label: 'Something dark', plate: 'raven' },
+  { id: 'faith', label: 'Feed my faith', plate: 'dove' },
+  { id: 'practical', label: 'Teach me something useful', plate: 'key' },
+  { id: 'family', label: 'Read it with a kid', plate: 'oak' },
 ];

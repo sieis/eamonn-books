@@ -1,4 +1,5 @@
 ---
+import PageIntro from '../components/PageIntro.astro';
 import Base from '../layouts/Base.astro';
 import CoverRow from '../components/CoverRow.astro';
 import Entry from '../components/Entry.astro';
@@ -14,8 +15,10 @@ const authors = notes.authors.map((a) => ({
 ---
 <Base title="My all-time favorite books" description={`Eamonn's all-time favorites, from ${favorites[0].data.title} on down, plus what I think of the authors I keep reading.`}>
   <div class="wrap page">
-    <h1>My all&#8209;time favorites</h1>
-    <p class="lede">If you only take a few recommendations from me, take these.</p>
+    <PageIntro plate="fox">
+      <Fragment slot="title">My all-time <span>favorites</span></Fragment>
+      If you only take a few recommendations from me, take these.
+    </PageIntro>
     <ol class="entries two">{favorites.map((b, i) => <Entry book={b} heading="h2" rank={i + 1} />)}</ol>
     <section class="block">
       <h2>Authors I have opinions about</h2>

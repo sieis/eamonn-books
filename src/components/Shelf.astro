@@ -1,26 +1,68 @@
 ---
-import { hash, url, type Book } from '../lib/books';
+import Icon from './Icon.astro';
+import { url, type Book } from '../lib/books';
+import { coverDesign } from '../lib/cover';
 interface Props { books: Book[]; }
 const { books } = Astro.props;
 ---
-<ul class="shelf" aria-label="Books I've finished, newest first" tabindex="0">
-  {
-    books.map((b) => {
-      const h = hash(b.id);
+<div class="bookcase">
+  <a class="skip" href="#reading-now">Skip the bookshelf</a>
+  <div class="shelf-controls" hidden>
+    <button type="button" aria-label="Previous books" aria-controls="shelf"><Icon name="arrow" /></button>
+    <button type="button" aria-label="Next books" aria-controls="shelf"><Icon name="arrow" /></button>
+  </div>
+  <ul class="shelf" id="shelf" aria-label="Books I've finished, newest first" tabindex="0">
+    {books.map((b) => {
+      const { title, genre } = b.data;
+      const design = coverDesign(b.id, title, genre);
+      const h = design.seed;
+      const height = Math.max(196 + ((h >>> 5) % 6) * 13, Math.min(title.length * 7 + 75, 264));
+      const width = 40 + ((h >>> 8) % 5) * 5;
       return (
         <li>
           <a
             href={url(b)}
             class="spine"
-            data-genre={b.data.genre}
-            data-shade={h % 3}
-            data-band={(h >>> 3) % 3}
-            style={`--h:${Math.max(214 + ((h >>> 5) % 5) * 10, Math.min(b.data.title.length * 8.5 + 56, 400))}px;--w:${38 + ((h >>> 8) % 5) * 5}px`}
+            data-genre={genre}
+            data-shade={design.shade}
+            data-band={(h >>> 3) % 4}
+            style={`--h:${height / 16}rem;--w:${width / 16}rem`}
           >
-            <span>{b.data.title}</span>
+            <span class="spine-title">{title}</span>
+            <span class="plate" data-plate={design.plate} aria-hidden="true"></span>
           </a>
         </li>
       );
-    })
-  }
-</ul>
+    })}
+  </ul>
+</div>
+<script>
+  const shelf = document.querySelector<HTMLElement>('#shelf')!;
+  const controls = document.querySelector<HTMLElement>('.shelf-controls')!;
+  const [prev, next] = controls.querySelectorAll('button');
+
+  const update = () => {
+    const limit = shelf.scrollWidth - shelf.clientWidth;
+    controls.hidden = limit <= 0;
+    const atStart = shelf.scrollLeft <= 1;
+    const atEnd = shelf.scrollLeft >= limit - 1;
+    // Keep focus in the controls when the button at the end of the shelf disappears.
+    if (atStart && prev.matches(':focus')) next.focus({ preventScroll: true });
+    if (atEnd && next.matches(':focus')) prev.focus({ preventScroll: true });
+    prev.disabled = atStart;
+    next.disabled = atEnd;
+  };
+  prev.addEventListener('click', () => shelf.scrollBy(-shelf.clientWidth * 0.8, 0));
+  next.addEventListener('click', () => shelf.scrollBy(shelf.clientWidth * 0.8, 0));
+  shelf.addEventListener('scroll', update);
+  shelf.addEventListener('keydown', (event) => {
+    if (!(event.target instanceof HTMLAnchorElement) || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    const item = event.target.parentElement!;
+    const neighbor = event.key === 'ArrowLeft' ? item.previousElementSibling : item.nextElementSibling;
+    event.preventDefault();
+    neighbor?.querySelector('a')?.focus();
+  });
+  new ResizeObserver(update).observe(shelf);
+  update();
+</script>
