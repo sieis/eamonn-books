@@ -20,7 +20,7 @@ const slugify = (s: string) =>
 function cover(data: Data, slug: string, image?: string) {
   if (image) return h('img', { className: 'cover cover-photo', src: image, alt: '' });
   const title = String(data.title || 'Untitled');
-  const design = coverDesign(slug || slugify(title), title);
+  const design = coverDesign(slug || slugify(title), title, data.genre);
   return h(
     'span',
     {
@@ -33,8 +33,9 @@ function cover(data: Data, slug: string, image?: string) {
     },
     h(
       'span',
-      { className: 'cover-face', 'data-initial': design.layout === 4 ? design.initial : undefined },
+      { className: 'cover-face' },
       h('span', { className: 'cover-title' }, title),
+      h('span', { className: 'plate', 'data-plate': design.plate }),
       h('span', { className: 'cover-author' }, data.author),
     ),
   );
@@ -77,7 +78,7 @@ CMS.registerPreviewTemplate('books', ({ data, entry, renderField, getAsset }: an
     null,
     h(
       'header',
-      { className: 'stage', 'data-genre': data.genre, 'data-shade': coverDesign(slug || slugify(data.title ?? ''), data.title ?? '').shade },
+      { className: 'stage', 'data-genre': data.genre, 'data-shade': coverDesign(slug || slugify(data.title ?? ''), data.title ?? '', data.genre).shade },
       h(
         'div',
         { className: 'wrap book' },

@@ -1,6 +1,12 @@
 ---
+import PageIntro from '../components/PageIntro.astro';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Page not found" description="That page isn't here." noindex>
-  <div class="wrap page"><h1>That page isn't on the shelf</h1><p class="lede">Try <a href="/read/">the books I've read</a> or <a href="/the-100/">the 100</a>.</p></div>
+  <div class="wrap page">
+    <PageIntro plate="key">
+      <Fragment slot="title">That page isn’t on the <span>shelf</span></Fragment>
+      Try <a href="/read/">the books I've read</a> or <a href="/the-100/">the 100</a>.
+    </PageIntro>
+  </div>
 </Base>

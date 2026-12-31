@@ -1,0 +1,38 @@
+---
+interface Props { plate: 'oak' | 'ship' | 'fox' | 'mountains' | 'lantern' | 'whale' | 'key'; }
+const { plate } = Astro.props;
+---
+<header class="page-intro">
+  <div>
+    <h1><slot name="title" /></h1>
+    <p class="lede"><slot /></p>
+  </div>
+  <span class="print" aria-hidden="true"><span class="plate" data-plate={plate}></span></span>
+</header>
+<style>
+  .page-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(8rem, 15vw, 12rem);
+    align-items: center;
+    gap: 1.5rem;
+    margin-block-end: 2rem;
+  }
+  .page-intro h1 :global(span) { color: var(--red); }
+  .page-intro .lede { margin-block-start: 0.85rem; font-family: var(--serif); font-size: 1.125rem; }
+  .print { position: relative; }
+  .print::before {
+    content: '';
+    position: absolute;
+    inline-size: 56%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    inset: 0 10% auto auto;
+    background: var(--paper) var(--red);
+  }
+  .plate { inline-size: 100%; aspect-ratio: 1; position: relative; }
+  @media (max-width: 40rem) {
+    .page-intro { display: block; margin-block-end: 1.5rem; }
+    .page-intro .lede { font-size: 1rem; }
+    .print { display: none; }
+  }
+</style>

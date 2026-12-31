@@ -23,7 +23,10 @@ if (form) {
       if (ok) shown++;
     });
     groups.forEach((g) => {
-      g.hidden = !g.querySelector('[data-item]:not([hidden])');
+      const size = g.querySelectorAll('[data-item]:not([hidden])').length;
+      g.hidden = !size;
+      const label = g.querySelector('h2 small');
+      if (label) label.textContent = `${size} ${size === 1 ? 'book' : 'books'}`;
       document.querySelector<HTMLElement>(`[data-jump] a[href="#${g.id}"]`)?.toggleAttribute('hidden', g.hidden);
     });
     count.textContent = `${shown} ${shown === 1 ? 'book' : 'books'}`;

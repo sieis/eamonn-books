@@ -8,9 +8,9 @@ logo:
   src: /favicon.svg
 theme:
   colors:
-    accent: { light: "#0f5e66", dark: "#7fd0cf" }
-    neutral: "#51605f"
-    background: { light: "#e6edeb", dark: "#14181a" }
+    accent: { light: "#b92f19", dark: "#ff886d" }
+    neutral: "#605b50"
+    background: { light: "#f3ebd9", dark: "#1d1e1a" }
   fonts:
     body: Instrument Sans Variable
     heading: Literata Variable

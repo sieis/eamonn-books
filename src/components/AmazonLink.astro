@@ -1,5 +1,6 @@
 ---
 import { amazonUrl, type Book } from '../lib/books';
+import Icon from './Icon.astro';
 interface Props { book: Book; button?: boolean; }
 const { book, button } = Astro.props;
 const { link, title } = book.data;
@@ -9,4 +10,7 @@ const { link, title } = book.data;
   href={link ?? amazonUrl(book)}
   target="_blank"
   rel={link ? 'noopener' : 'sponsored nofollow noopener'}
->{link ? <>Get the book<span class="sr">: {title}</span></> : <>Buy on Amazon<span class="sr">: {title}</span></>}</a>
+>
+  {link ? 'Get the book' : 'Buy on Amazon'}<span class="sr">: {title}</span>
+  <Icon name="arrow" />
+</a>

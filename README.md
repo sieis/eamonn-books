@@ -83,6 +83,12 @@ Either option works:
 
 Colors, fonts, tabs and filters for `/admin/` are in `public/admin/config.yml`. The drawn covers in its book list and the live preview come from `src/scripts/admin.ts`, which shares the cover design (`src/lib/cover.ts`) and styles (`src/styles/covers.css`) with the site.
 
+## Artwork and type
+
+The book’s file name and genre determine its cloth color, layout and woodcut. The twelve woodcuts share one four-column image in `public/art/plates.webp`. The cover styles select a square from that image and print it in the book’s foil color. The shelf, page headings and mood picker use the same artwork.
+
+The homepage illustration has two sizes in `public/art/`. The small SVG textures there add grain to the paper and ink. Anton is self-hosted with its license in `public/fonts/`. Literata and Instrument Sans come from the existing Fontsource packages.
+
 ## Run it locally
 
 ```sh

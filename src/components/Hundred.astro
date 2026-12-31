@@ -14,7 +14,7 @@ const { books } = Astro.props;
           href={url(b)}
           class:list={{ done }}
           data-genre={done ? genre : undefined}
-          data-shade={done ? coverDesign(b.id, title).shade : undefined}
+          data-shade={done ? coverDesign(b.id, title, genre).shade : undefined}
           title={title}
         >{list100}<span class="sr">, {title}{done && ', read'}</span></a>
       </li>

@@ -4,7 +4,7 @@ import type { Book } from '../lib/books';
 interface Props { book: Book; eager?: boolean; }
 const { book, eager } = Astro.props;
 const { title, author, genre, cover } = book.data;
-const design = coverDesign(book.id, title);
+const design = coverDesign(book.id, title, genre);
 ---
 {
   cover ? (
@@ -18,8 +18,9 @@ const design = coverDesign(book.id, title);
       style={`--title:${design.size}`}
       aria-hidden="true"
     >
-      <span class="cover-face" data-initial={design.layout === 4 ? design.initial : undefined}>
+      <span class="cover-face">
         <span class="cover-title">{title}</span>
+        <span class="plate" data-plate={design.plate}></span>
         <span class="cover-author">{author}</span>
       </span>
     </span>

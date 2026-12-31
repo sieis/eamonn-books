@@ -64,7 +64,7 @@ const description = summary.length > 155 ? `${summary.slice(0, 152).replace(/\s+
 ---
 <Base title={`${data.title}${by}${note ? ': my notes' : ''}`} description={description} noindex={!worthIndexing(book)} schema={schema} type="book">
   <article>
-    <header class="stage" data-genre={data.genre} data-shade={coverDesign(book.id, data.title).shade}>
+    <header class="stage" data-genre={data.genre} data-shade={coverDesign(book.id, data.title, data.genre).shade}>
       <div class="wrap book">
         <div class="book-cover"><Cover book={book} eager /></div>
         <div class="book-head">

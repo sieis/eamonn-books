@@ -1,4 +1,6 @@
 ---
+import PageIntro from '../components/PageIntro.astro';
+import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 import Entry from '../components/Entry.astro';
 import { allBooks, readingLog } from '../lib/books';
@@ -11,14 +13,24 @@ const moods = MOODS.filter((m) => books.some((b) => b.data.moods.includes(m.id))
 ---
 <Base title="Pick a book for me" description="Tell me what you're in the mood for and get a book Eamonn has read and would hand you.">
   <div class="wrap page">
-    <h1>What are you in the mood for?</h1>
-    <p class="lede">These are all books I've read. My favorites come first.</p>
+    <PageIntro plate="whale">
+      <Fragment slot="title">What are you in the <span>mood for?</span></Fragment>
+      These are all books I've read. My favorites come first.
+    </PageIntro>
     <form class="moods" data-moods-form>
       <fieldset>
         <legend class="sr">Mood</legend>
-        {moods.map((m) => <label><input type="radio" name="mood" value={m.id} /><span>{m.label}</span></label>)}
+        {moods.map((m) => (
+          <label>
+            <input type="radio" name="mood" value={m.id} />
+            <span><span class="plate" data-plate={m.plate} aria-hidden="true"></span>{m.label}</span>
+          </label>
+        ))}
       </fieldset>
-      <button type="button" class="button" data-surprise>Choose for me</button>
+      <p class="actions">
+        <button type="button" class="button" data-surprise><Icon name="die" />Choose for me</button>
+        <button type="button" class="reset" data-clear hidden>Show all books</button>
+      </p>
     </form>
     <noscript><style>.moods { display: none; }</style></noscript>
     <p class="count" data-pick-count role="status">{books.length} books</p>
@@ -29,13 +41,18 @@ const moods = MOODS.filter((m) => books.some((b) => b.data.moods.includes(m.id))
   const form = document.querySelector<HTMLFormElement>('[data-moods-form]')!;
   const items = [...document.querySelectorAll<HTMLElement>('[data-picks] [data-item]')];
   const count = document.querySelector<HTMLElement>('[data-pick-count]')!;
+  const clear = form.querySelector<HTMLButtonElement>('[data-clear]')!;
   const mood = () => String(new FormData(form).get('mood') ?? '');
-  const matches = () => items.filter((el) => !mood() || el.dataset.moods!.split(' ').includes(mood()));
+  const matches = () => {
+    const selected = mood();
+    return selected ? items.filter((el) => el.dataset.moods!.split(' ').includes(selected)) : items;
+  };
   const show = (list: HTMLElement[]) => items.forEach((el) => (el.hidden = !list.includes(el)));
 
   const update = () => {
     const list = matches();
     show(list);
+    clear.hidden = !mood();
     count.textContent = `${list.length} ${list.length === 1 ? 'book' : 'books'}`;
   };
 
@@ -47,12 +64,20 @@ const moods = MOODS.filter((m) => books.some((b) => b.data.moods.includes(m.id))
     update();
   });
   let last: HTMLElement | undefined;
+  clear.addEventListener('click', () => {
+    form.reset();
+    history.replaceState(null, '', location.pathname);
+    update();
+    form.querySelector('input')?.focus();
+  });
   form.querySelector('[data-surprise]')!.addEventListener('click', () => {
     const pool = matches();
     const fresh = pool.length > 1 ? pool.filter((el) => el !== last) : pool;
     last = fresh[Math.floor(Math.random() * fresh.length)];
     show([last]);
-    count.textContent = 'Try this one. Press the button again for another.';
+    clear.hidden = false;
+    const title = last.querySelector('.entry-title')?.textContent;
+    count.textContent = `Try ${title}.${pool.length > 1 ? ' Press the button again for another.' : ''}`;
   });
   update();
 </script>

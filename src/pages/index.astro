@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import '../styles/home.css';
 import Shelf from '../components/Shelf.astro';
 import Cover from '../components/Cover.astro';
 import CoverRow from '../components/CoverRow.astro';
 import Entry from '../components/Entry.astro';
 import Hundred from '../components/Hundred.astro';
+import Icon from '../components/Icon.astro';
 import { allBooks, allTimeFavorites, readingLog, the100, url, hasNote, hash } from '../lib/books';
 const books = await allBooks();
 const log = readingLog(books);
@@ -22,34 +24,52 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: "Ea
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <h1>Books I’ve read, and what I thought of them</h1>
-        <p class="lede">I'm attempting to get a better grip on my reading - what I've already read, what I thought about them (if anything) and what I'd like to read. It's not comprehensive as I've done an abysmal job of tracking my reading over the years, but I hope to constantly update this site so we can both find inspiration and new reads here.</p>
-        <p class="actions"><a class="button" href="/pick-one/">Pick one for me</a><a class="button quiet" href="/read/">See every note</a></p>
+        <h1>Books I’ve read <span>&amp; what I thought</span></h1>
+        <p class="lede">I’m Eamonn Cottrell. These are my notes on the books I’ve finished, the ones I’m reading, and what’s next on my list.</p>
+        <p class="actions">
+          <a class="button" href="/pick-one/"><Icon name="die" />Pick one for me</a>
+          <a class="button quiet" href="/read/">See every note<Icon name="arrow" /></a>
+        </p>
       </div>
-      <aside class="now" aria-labelledby="now">
-        <h2 id="now">{now.length ? 'Reading now' : 'Just finished'}</h2>
-        <ul>
-          {(now.length ? now : latest.slice(0, 2)).map((b) => (
-            <li><a href={url(b)}><Cover book={b} eager /><span class="now-text"><strong>{b.data.title}</strong><span>{b.data.author}</span></span></a></li>
-          ))}
-        </ul>
-      </aside>
+      <img class="hero-art" alt="" src="/art/library-1344.webp"
+        srcset="/art/library-720.webp 720w, /art/library-1344.webp 1344w"
+        sizes="(max-width: 48rem) min(90vw, 28rem), min(47vw, 39rem)"
+        width="1344" height="896" fetchpriority="high" />
     </div>
     <Shelf books={finished} />
   </section>
 
+  <section class="wrap block now" id="reading-now">
+    <div class="block-head"><h2><Icon name="bookmark" />{now.length ? 'Reading now' : 'Just finished'}</h2></div>
+    <ul>
+      {(now.length ? now : latest.slice(0, 2)).map((b) => (
+        <li>
+          <a href={url(b)}>
+            <Cover book={b} />
+            <span class="now-text">
+              <strong>{b.data.title}</strong>
+              <span class="byline">{b.data.author}</span>
+              {b.data.blurb && <span class="blurb">{b.data.blurb}</span>}
+            </span>
+            <Icon name="arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section class="wrap block">
-    <div class="block-head"><h2>My all-time favorites</h2><a href="/favorites/">More on these</a></div>
+    <div class="block-head"><h2><Icon name="star" />My all-time favorites</h2><a href="/favorites/">More on these<Icon name="arrow" /></a></div>
     <CoverRow books={allTime} class={allTime.length === 7 ? 'seven' : undefined} />
   </section>
 
   <section class="wrap block">
-    <div class="block-head"><h2>Finished most recently</h2><a href="/read/">All {finished.length} books</a></div>
+    <div class="block-head"><h2><Icon name="check" />Finished most recently</h2><a href="/read/">All {finished.length} books<Icon name="arrow" /></a></div>
     <CoverRow books={latest} />
   </section>
 
   <section class="wrap block">
-    <div class="block-head"><h2>The ones I’d hand you first</h2><a href="/pick-one/">Pick by mood</a></div>
+    <div class="block-head"><h2><Icon name="book" />The ones I’d hand you first</h2><a href="/pick-one/">Pick by mood<Icon name="arrow" /></a></div>
     <ul class="entries two">{favorites.map((b) => <Entry book={b} />)}</ul>
   </section>
 
@@ -58,14 +78,14 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: "Ea
       <div>
         <h2>{done} down, {100 - done} to go</h2>
         <p>One hundred novels that keep turning up on lists of books to read before you die. I may never finish them all. I'd like to be better read among them.</p>
-        <p><a class="button quiet" href="/the-100/">See the 100</a></p>
+        <p><a class="button quiet" href="/the-100/">See the 100<Icon name="arrow" /></a></p>
       </div>
       <Hundred books={hundred} />
     </div>
   </section>
 
   <section class="wrap block">
-    <div class="block-head"><h2>Waiting on my list</h2><a href="/want-to-read/">All {next.length} books</a></div>
+    <div class="block-head"><h2><Icon name="list" />Waiting on my list</h2><a href="/want-to-read/">All {next.length} books<Icon name="arrow" /></a></div>
     <CoverRow books={next.slice(0, 6)} />
   </section>
 </Base>
