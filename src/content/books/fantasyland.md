@@ -1,6 +1,6 @@
 ---
 title: "Fantasyland"
-author: "Kurt Anderson"
+author: "Kurt Andersen"
 genre: "Nonfiction"
 status: "paused"
 ---

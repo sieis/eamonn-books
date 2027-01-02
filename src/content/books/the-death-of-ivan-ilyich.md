@@ -1,5 +1,5 @@
 ---
-title: "The Death of Ivan I"
+title: "The Death of Ivan Ilyich"
 author: "Leo Tolstoy"
 genre: "Classic"
 status: "want"

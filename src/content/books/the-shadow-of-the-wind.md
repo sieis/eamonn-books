@@ -1,5 +1,6 @@
 ---
 title: "The Shadow of the Wind"
+author: "Carlos Ruiz Zafón"
 genre: "Fiction"
 status: "read"
 finished:

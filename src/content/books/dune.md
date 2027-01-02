@@ -1,6 +1,6 @@
 ---
 title: "Dune"
-author: "Herbert Spencer"
+author: "Frank Herbert"
 genre: "Sci-fi"
 status: "read"
 finished:

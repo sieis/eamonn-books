@@ -1,6 +1,6 @@
 ---
 title: "Little Children"
-author: "Tom Perotta"
+author: "Tom Perrotta"
 genre: "Fiction"
 status: "want"
 ---
